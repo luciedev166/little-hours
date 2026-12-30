@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Alert, Image, Modal, Pressable, StyleSheet, View } from "react-native";
 import { Text } from "../ui";
 import { addPhoto, getPhotos, removePhoto } from "../records";
-import { colors } from "../theme";
+import { colors, themed } from "../theme";
 
 const uriOf = (name: string) => new File(Paths.document, name).uri;
 
@@ -76,11 +76,11 @@ export default function JournalPhotos({ date, source, photos, onChange, onAdd, e
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   grid: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   thumb: { width: 88, height: 88, borderRadius: 14 },
   add: { borderWidth: 1, borderColor: colors.accent, borderStyle: "dashed", alignItems: "center", justifyContent: "center" },
   text: { color: colors.accent },
   viewer: { flex: 1, backgroundColor: "rgba(20,30,45,0.95)", justifyContent: "center" },
   full: { width: "100%", height: "85%" },
-});
+}));

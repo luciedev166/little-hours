@@ -5,12 +5,13 @@ import {
 } from "@expo-google-fonts/zen-maru-gothic";
 import { Tabs } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { useEffect } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { AppState } from "react-native";
 import { updatePinned } from "../notify";
-import { bold, colors } from "../theme";
+import { bold, colors, getDark, isDark, subscribe } from "../theme";
 
 export default function RootLayout() {
+  const dark = useSyncExternalStore(subscribe, getDark);
   const [loaded] = useFonts({ ZenMaruGothic_500Medium, ZenMaruGothic_700Bold });
 
   // Update the pinned notification on opening and on leaving the app
@@ -24,9 +25,14 @@ export default function RootLayout() {
 
   if (!loaded) return null;
 
+  // A new key redraws every screen in the new colours
+  return <Screens key={dark ? "dark" : "light"} />;
+}
+
+function Screens() {
   return (
     <>
-      <StatusBar style="dark" />
+      <StatusBar style={isDark ? "light" : "dark"} />
       <Tabs
         screenOptions={{
           headerShown: false,

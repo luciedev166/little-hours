@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Alert, Pressable, StyleSheet, View } from "react-native";
 import { today, weekDays } from "../dates";
 import { addTask, deleteTask, Task, toggleTask, updateTask } from "../db";
-import { bold, cardStyle, colors } from "../theme";
+import { bold, cardStyle, colors, themed } from "../theme";
 import { Art, tapeStyle, Text, TextInput } from "../ui";
 
 type Props = { heading: string; tasks: Task[]; isWeek?: boolean; onChange: () => void };
@@ -149,8 +149,8 @@ export default function TaskCard({ heading, tasks, isWeek, onChange }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
-  card: cardStyle,
+const styles = themed(() => StyleSheet.create({
+  card: { ...cardStyle },
   clear: { alignSelf: "flex-end", marginTop: 14 },
   header: { flexDirection: "row", justifyContent: "space-between" },
   heading: { fontFamily: bold, fontSize: 20, color: colors.text },
@@ -177,4 +177,4 @@ const styles = StyleSheet.create({
   chip: { borderRadius: 12, borderWidth: 1, borderColor: colors.soft, padding: 8 },
   input: { flex: 1, backgroundColor: colors.soft, borderRadius: 14, padding: 12, color: colors.text },
   button: { backgroundColor: colors.accent, borderRadius: 14, padding: 12 },
-});
+}));

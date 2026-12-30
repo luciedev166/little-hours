@@ -3,7 +3,7 @@ import { useCallback, useState } from "react";
 import { Modal, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { duration, lastDays, sleepMinutes, TARGET_HOURS } from "../records";
 import SleepInfo from "../components/SleepInfo";
-import { colors } from "../theme";
+import { colors, themed } from "../theme";
 import { Card, Page, Text } from "../ui";
 
 type Entry = ReturnType<typeof lastDays>[number];
@@ -80,10 +80,10 @@ export default function Insights() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   help: { alignSelf: "flex-end", width: 32, height: 32, borderRadius: 16, backgroundColor: colors.accent, alignItems: "center", justifyContent: "center", marginBottom: -12 },
   mark: { color: colors.card, fontSize: 17 },
   link: { color: colors.accent, textDecorationLine: "underline", textAlign: "right" },
   screen: { padding: 20, gap: 24 },
   text: { color: colors.text, lineHeight: 22 },
-});
+}));

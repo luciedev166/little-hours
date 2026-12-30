@@ -5,11 +5,11 @@ import { bold, cardStyle, colors, font } from "./theme";
 
 // Every screen uses these, so the font is set in one place
 export function Text({ style, ...props }: TextProps) {
-  return <RNText {...props} style={[{ fontFamily: font }, style]} />;
+  return <RNText {...props} style={[{ fontFamily: font, color: colors.text }, style]} />;
 }
 
 export function TextInput({ style, ...props }: TextInputProps) {
-  return <RNTextInput {...props} style={[{ fontFamily: font }, style]} />;
+  return <RNTextInput {...props} style={[{ fontFamily: font, color: colors.text }, style]} />;
 }
 
 // Our own little drawings
@@ -35,7 +35,7 @@ export const tapeStyle = { position: "absolute", top: -12, alignSelf: "center", 
 
 export function Card({ title, tint, children }: { title: string; tint?: string; children: ReactNode }) {
   return (
-    <View style={[cardStyle, { gap: 10, paddingTop: 22 }, tint ? { backgroundColor: tint } : null]}>
+    <View style={[{ ...cardStyle }, { gap: 10, paddingTop: 22 }, tint ? { backgroundColor: tint } : null]}>
       <Art name="tape" width={90} style={tapeStyle} />
       <Art name="sparkle" width={22} style={{ position: "absolute", top: -8, right: 10 }} />
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>

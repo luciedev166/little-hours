@@ -5,7 +5,7 @@ import { Art, Page, tapeStyle, Text } from "../ui";
 import DayView from "../components/DayView";
 import { today, toDay } from "../dates";
 import { markedDates } from "../records";
-import { cardStyle, colors } from "../theme";
+import { cardStyle, colors, themed } from "../theme";
 
 export default function Calendar() {
   const [selected, setSelected] = useState(today);
@@ -82,7 +82,7 @@ export default function Calendar() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   fill: { flex: 1 },
   screen: { padding: 20, gap: 24 },
   card: { ...cardStyle, padding: 12, paddingTop: 20 },
@@ -97,4 +97,4 @@ const styles = StyleSheet.create({
   number: { color: colors.text },
   white: { color: colors.card },
   muted: { color: colors.muted, opacity: 0.6 },
-});
+}));

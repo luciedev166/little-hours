@@ -1,6 +1,6 @@
 import { ReactNode, useState } from "react";
 import { Modal, Pressable, ScrollView, StyleSheet } from "react-native";
-import { colors } from "../theme";
+import { colors, themed } from "../theme";
 import { Card, Page, Text } from "../ui";
 
 const PROMPTS = [
@@ -38,10 +38,10 @@ export default function Reflection({ onPick, children }: { onPick: (prompt: stri
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   add: { borderWidth: 1, borderStyle: "dashed", borderColor: colors.accent, borderRadius: 14, padding: 12, alignItems: "center" },
   link: { color: colors.accent },
   screen: { padding: 24, paddingTop: 48, gap: 14 },
   option: { backgroundColor: colors.card, borderWidth: 1, borderColor: colors.marked, borderRadius: 14, padding: 16 },
   text: { color: colors.text, lineHeight: 22 },
-});
+}));

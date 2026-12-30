@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Alert, KeyboardAvoidingView, Modal, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { deleteEntry, Entry, RATINGS, saveEntry } from "../entries";
 import { addPhoto, getPhotos, movePhotos, removeEntryPhotos } from "../records";
-import { bold, colors } from "../theme";
+import { bold, colors, themed } from "../theme";
 import { Page, Text, TextInput } from "../ui";
 import Face from "./Face";
 import JournalPhotos from "./JournalPhotos";
@@ -88,7 +88,7 @@ export default function Writer({ entry, onClose }: { entry: Entry; onClose: () =
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   screen: { padding: 24, paddingTop: 48, gap: 18 },
   bar: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   back: { fontSize: 18, color: colors.accent },
@@ -102,4 +102,4 @@ const styles = StyleSheet.create({
   label: { width: 70, color: colors.text },
   face: { flex: 1, alignItems: "center" },
   muted: { color: colors.muted },
-});
+}));

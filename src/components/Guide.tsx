@@ -1,5 +1,5 @@
 import { Modal, Pressable, ScrollView, StyleSheet, View } from "react-native";
-import { bold, colors } from "../theme";
+import { bold, colors, themed } from "../theme";
 import { Card, Page, Text } from "../ui";
 import Cat from "./Cat";
 
@@ -37,7 +37,7 @@ export default function Guide({ visible, onClose }: { visible: boolean; onClose:
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   screen: { padding: 20, paddingTop: 48, gap: 24 },
   back: { fontSize: 18, color: colors.accent },
   text: { color: colors.text, lineHeight: 22 },
@@ -45,4 +45,4 @@ const styles = StyleSheet.create({
   stage: { flex: 1, alignItems: "center" },
   name: { fontFamily: bold, fontSize: 12, color: colors.text },
   score: { fontSize: 12, color: colors.muted },
-});
+}));

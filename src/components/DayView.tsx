@@ -3,7 +3,7 @@ import { useCallback, useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { updatePinned } from "../notify";
 import { completedOn, Day, duration, getDay, getPhotos, saveDay, sleepMinutes } from "../records";
-import { bold, colors } from "../theme";
+import { bold, colors, themed } from "../theme";
 import { Card, DateHeader, Text, TextInput } from "../ui";
 import JournalPhotos from "./JournalPhotos";
 import Reflection from "./Reflection";
@@ -162,7 +162,7 @@ export default function DayView({ date, onSave }: { date: string; onSave: () => 
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   stack: { gap: 24 },
   tiles: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   tile: { backgroundColor: colors.soft, borderRadius: 18, padding: 12, minWidth: "30%", flexGrow: 1 },
@@ -181,4 +181,4 @@ const styles = StyleSheet.create({
   tab: { marginLeft: "auto", alignSelf: "flex-end", backgroundColor: colors.accent, borderTopLeftRadius: 14, borderTopRightRadius: 14, paddingHorizontal: 14, paddingVertical: 8 },
   sheet: { padding: 24, paddingTop: 48, gap: 16 },
   doneRow: { color: colors.text, fontSize: 16, paddingBottom: 12, borderBottomWidth: 1, borderColor: colors.marked },
-});
+}));

@@ -1,6 +1,6 @@
 import { Modal, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { TARGET_HOURS } from "../records";
-import { colors } from "../theme";
+import { colors, themed } from "../theme";
 import { Art, Card, Page, Text } from "../ui";
 
 export default function SleepInfo({ visible, onClose }: { visible: boolean; onClose: () => void }) {
@@ -30,9 +30,9 @@ export default function SleepInfo({ visible, onClose }: { visible: boolean; onCl
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   screen: { padding: 20, paddingTop: 48, gap: 24 },
   back: { fontSize: 18, color: colors.accent },
   center: { alignItems: "center" },
   text: { color: colors.text, lineHeight: 22 },
-});
+}));

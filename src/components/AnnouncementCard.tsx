@@ -2,7 +2,7 @@ import { router, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 import { Alert, Pressable, StyleSheet, View } from "react-native";
 import { Announcement, checkAnnouncements, dismiss } from "../announcements";
-import { bold, cardStyle, colors } from "../theme";
+import { bold, cardStyle, colors, themed } from "../theme";
 import { Art, Text } from "../ui";
 
 export default function AnnouncementCard() {
@@ -55,14 +55,14 @@ export default function AnnouncementCard() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   card: { ...cardStyle, gap: 12 },
   top: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
-  help: { width: 28, height: 28, borderRadius: 14, backgroundColor: colors.accent, alignItems: "center", justifyContent: "center" },
-  mark: { color: colors.card },
+  help: { width: 24, height: 24, borderRadius: 12, borderWidth: 1, borderColor: colors.marked, alignItems: "center", justifyContent: "center" },
+  mark: { color: colors.muted, fontSize: 12 },
   heading: { fontFamily: bold, fontSize: 20, color: colors.text },
   row: { flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: colors.soft, borderRadius: 14, padding: 12 },
   grow: { flex: 1 },
   text: { color: colors.text },
   muted: { color: colors.muted },
-});
+}));

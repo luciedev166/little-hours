@@ -1,5 +1,6 @@
 import Svg, { Circle, Ellipse, G, Path } from "react-native-svg";
 import { Mood } from "../mood";
+import { colors, isDark } from "../theme";
 
 const ink = "#55607A";
 const fur = "#FFF8F0";
@@ -20,7 +21,8 @@ export default function Cat({ mood, width, plant, onlyPlant }: { mood: Mood; wid
 
   return (
     <Svg width={width} height={width * (onlyPlant ? 96 / 48 : 160 / (plant ? 220 : 170))} viewBox={onlyPlant ? "170 60 48 96" : `0 0 ${plant ? 220 : 170} 160`}>
-      <Ellipse cx="85" cy="150" rx={body === 5 ? 30 : 56} ry="6" fill="#DCE7F3" />
+      <Ellipse cx="85" cy="150" rx={body === 5 ? 30 : 56} ry="6" fill={colors.line} />
+      {isDark && !onlyPlant && <Path d="M22 8a14 14 0 1 0 12 22a11 11 0 0 1-12-22z" fill="#FFE7A8" />}
       <G y={body === 5 ? -16 : 0}>
         <Path d="M122 132c34 4 36-30 20-40" stroke={shade} strokeWidth="11" fill="none" strokeLinecap="round" />
         <Ellipse cx="85" cy="118" rx="42" ry="32" fill={fur} stroke={shade} strokeWidth="2" />

@@ -6,7 +6,7 @@ import Face from "../components/Face";
 import Guide from "../components/Guide";
 import { RATINGS } from "../entries";
 import { Mood, weekMood } from "../mood";
-import { bold, colors } from "../theme";
+import { bold, colors, themed } from "../theme";
 import { Card, Page, Text } from "../ui";
 
 const fills = ["#F4C2C2", "#F9D5B5", "#FFEBA8", "#CFE8C4", "#BFD8F5"];
@@ -55,7 +55,7 @@ export default function Me() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   screen: { padding: 20, gap: 28 },
   center: { alignItems: "center", gap: 12 },
   help: { alignSelf: "flex-end", width: 32, height: 32, borderRadius: 16, backgroundColor: colors.accent, alignItems: "center", justifyContent: "center" },
@@ -65,4 +65,4 @@ const styles = StyleSheet.create({
   label: { width: 66, color: colors.text },
   bar: { flex: 1, height: 14, borderRadius: 7, backgroundColor: colors.soft, borderWidth: 1, borderColor: colors.marked },
   number: { width: 28, textAlign: "right", color: colors.muted },
-});
+}));
