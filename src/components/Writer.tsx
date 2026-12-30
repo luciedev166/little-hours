@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Alert, KeyboardAvoidingView, Modal, ScrollView, StyleSheet, View } from "react-native";
-import { deleteEntry, Entry, RATINGS, saveEntry } from "../entries";
+import { deleteDraft, deleteEntry, draftKey, getDraft, saveDraft, Entry, RATINGS, saveEntry } from "../entries";
 import { addPhoto, getPhotos, movePhotos, removeEntryPhotos } from "../records";
 import { bold, colors, themed } from "../theme";
 import { Page, Text, TextInput, Pressable } from "../ui";
@@ -9,38 +9,51 @@ import JournalPhotos from "./JournalPhotos";
 
 // The full-screen writing page for both reflections and journal entries
 export default function Writer({ entry, onClose }: { entry: Entry; onClose: () => void }) {
-  const [draft, setDraft] = useState(entry);
+  const key = draftKey(entry);
+  const [stored] = useState(() => getDraft(key));
+  const original = stored?.entry ?? entry;
+  const [draft, setDraft] = useState(stored?.draft ?? entry);
   // New entries hold photos under a temporary id until saved
-  const [photoId] = useState(() => entry.id || -Date.now());
+  const [photoId] = useState(() => stored?.photoId ?? (entry.id || -Date.now()));
   const [photos, setPhotos] = useState(() => getPhotos(entry.date, photoId));
   const journal = entry.kind === "journal";
   const set = (changes: Partial<Entry>) => setDraft((old) => ({ ...old, ...changes }));
+
+  const changed = JSON.stringify(draft) !== JSON.stringify(original) || (!entry.id && photos.length > 0);
+
+  useEffect(() => {
+    if (changed) saveDraft({ entry: original, draft, photoId });
+    else deleteDraft(key);
+  }, [draft, photos]);
 
   function save() {
     const empty = !draft.body.trim() && !(journal && (draft.title.trim() || photos.length || RATINGS.some((k) => draft[k])));
     if (empty) return Alert.alert("Nothing to save yet");
     const id = saveEntry(draft);
     movePhotos(photoId, id);
+    deleteDraft(key);
     onClose();
   }
 
   function discard() {
     if (!entry.id) removeEntryPhotos(photoId);
+    deleteDraft(key);
     onClose();
   }
 
   function back() {
-    if (JSON.stringify(draft) === JSON.stringify(entry) && (entry.id || !photos.length)) return discard();
-    Alert.alert("Leave without saving?", undefined, [
+    if (!changed) return discard();
+    Alert.alert("Keep this draft?", undefined, [
+      { text: "Discard", style: "destructive", onPress: discard },
       { text: "Keep writing", style: "cancel" },
-      { text: "Leave", style: "destructive", onPress: discard },
+      { text: "Keep draft", onPress: onClose },
     ]);
   }
 
   function remove() {
     Alert.alert("Delete this entry?", undefined, [
       { text: "Cancel", style: "cancel" },
-      { text: "Delete", style: "destructive", onPress: () => { removeEntryPhotos(entry.id); deleteEntry(entry.id); onClose(); } },
+      { text: "Delete", style: "destructive", onPress: () => { removeEntryPhotos(entry.id); deleteEntry(entry.id); deleteDraft(key); onClose(); } },
     ]);
   }
 

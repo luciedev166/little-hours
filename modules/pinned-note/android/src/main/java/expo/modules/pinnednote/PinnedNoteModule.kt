@@ -7,8 +7,8 @@ class PinnedNoteModule : Module() {
   override fun definition() = ModuleDefinition {
     Name("PinnedNote")
 
-    Function("show") { title: String, body: String ->
-      appContext.reactContext?.let { PinnedNote.save(it, title, body) }
+    Function("show") { title: String, body: String, nextTitle: String, nextBody: String ->
+      appContext.reactContext?.let { PinnedNote.save(it, title, body, nextTitle, nextBody) }
       Unit
     }
   }

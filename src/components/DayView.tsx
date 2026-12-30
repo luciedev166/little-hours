@@ -1,6 +1,7 @@
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 import { StyleSheet, View } from "react-native";
+import { parseTime } from "../dates";
 import { updatePinned } from "../notify";
 import { completedOn, Day, duration, getDay, getPhotos, saveDay, sleepMinutes } from "../records";
 import { bold, colors, themed } from "../theme";
@@ -8,7 +9,7 @@ import { Card, DateHeader, Text, TextInput, Pressable } from "../ui";
 import JournalPhotos from "./JournalPhotos";
 import Reflection from "./Reflection";
 import { Modal, ScrollView } from "react-native";
-import { Entry, getEntries, Kind, RATINGS } from "../entries";
+import { draftKey, Entry, getDrafts, getEntries, Kind, RATINGS } from "../entries";
 import { Page } from "../ui";
 import Face from "./Face";
 import Writer from "./Writer";
@@ -31,10 +32,31 @@ export default function DayView({ date, onSave }: { date: string; onSave: () => 
   }
 
   const refreshPinned = () => updatePinned().catch(console.warn);
-  const badTime = [day.bed, day.wake].some((value) => value && !isTime(value));
+  const [bed, setBed] = useState(day.bed ?? "");
+  const [wake, setWake] = useState(day.wake ?? "");
+  const [sleepNote, setSleepNote] = useState("");
+
+  function saveSleep() {
+    const b = parseTime(bed);
+    const w = parseTime(wake);
+    const empty = !bed.trim() && !wake.trim();
+    if (!empty && (!b || !w)) return setSleepNote("Fill in both times, like 23:30 or 11:30pm.");
+    const length = sleepMinutes({ ...day, bed: b, wake: w });
+    if (length !== null && length > 16 * 60) return setSleepNote(`That would be ${duration(length)}. Try adding am or pm.`);
+    set({ bed: b, wake: w });
+    setBed(b ?? "");
+    setWake(w ?? "");
+    setSleepNote(length === null ? "Sleep cleared." : `Saved ♡ ${duration(length)}`);
+    refreshPinned();
+  }
+
+  const timeInput = (value: string, change: (text: string) => void, hint: string) => (
+    <TextInput style={styles.input} value={value} onChangeText={(text) => { change(text); setSleepNote(""); }} placeholder={hint} placeholderTextColor={colors.muted} />
+  );
   const minutes = isTime(day.bed ?? "") && isTime(day.wake ?? "") ? sleepMinutes(day) : null;
   const [entries, setEntries] = useState(() => getEntries(date));
   const [writing, setWriting] = useState<Entry | null>(null);
+  const [drafts, setDrafts] = useState(() => getDrafts(date));
   const [showDone, setShowDone] = useState(false);
 
   const write = (kind: Kind, title = "") =>
@@ -43,6 +65,7 @@ export default function DayView({ date, onSave }: { date: string; onSave: () => 
   function closeWriter() {
     setWriting(null);
     setEntries(getEntries(date));
+    setDrafts(getDrafts(date));
     onSave();
   }
 
@@ -60,6 +83,13 @@ export default function DayView({ date, onSave }: { date: string; onSave: () => 
       </Pressable>
     ));
 
+  const draftBoxes = (kind: Kind) =>
+    drafts.filter((d) => d.draft.kind === kind).map((d) => (
+      <Pressable key={draftKey(d.entry)} style={styles.add} onPress={() => setWriting(d.entry)}>
+        <Text style={styles.link}>✎ Unsaved draft{d.draft.title ? `: ${d.draft.title}` : ""}</Text>
+      </Pressable>
+    ));
+
   const [photos, setPhotos] = useState(() => getPhotos(date));
 
   function reloadPhotos() {
@@ -74,7 +104,7 @@ export default function DayView({ date, onSave }: { date: string; onSave: () => 
     updatePinned().catch(console.warn);
   }
 
-  const input = (key: "bed" | "wake" | "nature_note", hint: string) => (
+  const input = (key: "nature_note", hint: string) => (
     <TextInput style={styles.input} value={day[key] ?? ""} onChangeText={(text) => set({ [key]: text })} onEndEditing={refreshPinned} placeholder={hint} placeholderTextColor={colors.muted} />
   );
 
@@ -93,10 +123,11 @@ export default function DayView({ date, onSave }: { date: string; onSave: () => 
           </Pressable>
         }
       />
-      <Reflection onPick={(prompt) => write("reflection", prompt)}>{boxes("reflection")}</Reflection>
+      <Reflection onPick={(prompt) => write("reflection", prompt)}>{boxes("reflection")}{draftBoxes("reflection")}</Reflection>
 
       <Card title="Journal">
         {boxes("journal")}
+        {draftBoxes("journal")}
         <Pressable style={styles.add} onPress={() => write("journal")}>
           <Text style={styles.link}>{entries.some((e) => e.kind === "journal") ? "+ Add another entry" : "Tell me about your day"}</Text>
         </Pressable>
@@ -117,10 +148,13 @@ export default function DayView({ date, onSave }: { date: string; onSave: () => 
 
       <Card title="Health and wellbeing">
         <View style={styles.row}>
-          <View style={styles.grow}>{input("bed", "Slept, 23:30")}</View>
-          <View style={styles.grow}>{input("wake", "Woke, 06:45")}</View>
+          <View style={styles.grow}>{timeInput(bed, setBed, "Slept, 23:30")}</View>
+          <View style={styles.grow}>{timeInput(wake, setWake, "Woke, 06:45")}</View>
         </View>
-        {badTime && <Text style={styles.label}>Use 24-hour time, like 23:30, so it can be saved.</Text>}
+        <Pressable style={styles.chip} onPress={saveSleep}>
+          <Text style={styles.link}>Save sleep</Text>
+        </Pressable>
+        {!!sleepNote && <Text style={styles.label}>{sleepNote}</Text>}
         <View style={styles.tiles}>
           {stats.map(([label, value]) => (
             <View key={label} style={styles.tile}>

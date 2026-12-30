@@ -5,9 +5,10 @@ import { weekMood } from "../mood";
 import { AppState, KeyboardAvoidingView, ScrollView, StyleSheet, View } from "react-native";
 import AnnouncementCard from "../components/AnnouncementCard";
 import ExpiredCard from "../components/ExpiredCard";
+import UpcomingCard from "../components/UpcomingCard";
 import TaskCard from "../components/TaskCard";
 import { today } from "../dates";
-import { getExpiredTasks, getTodayTasks, getWeekTasks } from "../db";
+import { getExpiredTasks, getTodayTasks, getUpcomingTasks, getWeekTasks } from "../db";
 import { updatePinned } from "../notify";
 import { bold, colors, isDark, toggleTheme, themed } from "../theme";
 import { Art, DateHeader, Page, Text, Pressable } from "../ui";
@@ -17,6 +18,7 @@ export default function Index() {
   const [weekTasks, setWeekTasks] = useState(getWeekTasks);
   const [expiredTasks, setExpiredTasks] = useState(getExpiredTasks);
 
+  const [upcomingTasks, setUpcomingTasks] = useState(getUpcomingTasks);
   const [mood, setMood] = useState(weekMood);
   useFocusEffect(useCallback(() => setMood(weekMood()), []));
 
@@ -24,6 +26,7 @@ export default function Index() {
     setTodayTasks(getTodayTasks());
     setWeekTasks(getWeekTasks());
     setExpiredTasks(getExpiredTasks());
+    setUpcomingTasks(getUpcomingTasks());
   }
 
   // Update the notification whenever tasks change
@@ -60,6 +63,7 @@ export default function Index() {
         />
         <TaskCard heading="Today’s Tasks" tasks={todayTasks} onChange={refresh} />
         <TaskCard heading="This Week" tasks={weekTasks} isWeek onChange={refresh} />
+        <UpcomingCard tasks={upcomingTasks} onChange={refresh} />
         <ExpiredCard tasks={expiredTasks} onChange={refresh} />
         <AnnouncementCard />
       </ScrollView>

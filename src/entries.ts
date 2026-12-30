@@ -24,3 +24,24 @@ export function saveEntry(e: Entry) {
 }
 
 export const deleteEntry = (id: number) => db.runSync("DELETE FROM entries WHERE id = ?", id);
+
+// Unfinished writing, saved as you type
+db.execSync("CREATE TABLE IF NOT EXISTS drafts (key TEXT PRIMARY KEY, date TEXT NOT NULL, data TEXT NOT NULL)");
+
+export type Draft = { entry: Entry; draft: Entry; photoId: number };
+
+export const draftKey = (e: Entry) =>
+  e.id ? `entry-${e.id}` : `new-${e.date}-${e.kind}-${e.kind === "reflection" ? e.title : ""}`;
+
+export const getDraft = (key: string): Draft | null => {
+  const row = db.getFirstSync<{ data: string }>("SELECT data FROM drafts WHERE key = ?", key);
+  return row ? JSON.parse(row.data) : null;
+};
+
+export const getDrafts = (date: string): Draft[] =>
+  db.getAllSync<{ data: string }>("SELECT data FROM drafts WHERE date = ?", date).map((row) => JSON.parse(row.data));
+
+export const saveDraft = (value: Draft) =>
+  db.runSync("INSERT OR REPLACE INTO drafts VALUES (?, ?, ?)", draftKey(value.entry), value.entry.date, JSON.stringify(value));
+
+export const deleteDraft = (key: string) => db.runSync("DELETE FROM drafts WHERE key = ?", key);

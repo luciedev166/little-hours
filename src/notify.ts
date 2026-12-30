@@ -1,8 +1,8 @@
 import * as Notifications from "expo-notifications";
 import PinnedNote from "../modules/pinned-note";
 import { checkAnnouncements } from "./announcements";
-import { today } from "./dates";
-import { getExpiredTasks, getTodayTasks } from "./db";
+import { today, toDay } from "./dates";
+import { getExpiredTasks, getTasksOn, getTodayTasks } from "./db";
 import { getDay } from "./records";
 
 const ID = "little-hours";
@@ -55,7 +55,19 @@ export async function updatePinned() {
   const body = lines.join("\n") || "Everything is logged.";
 
   // The installed app uses our Kotlin version, which comes back after a swipe
-  if (PinnedNote) return PinnedNote.show(title, body);
+  if (PinnedNote) {
+    // Also hand over tomorrow's note, so it can switch at midnight with the app closed
+    const date = new Date();
+    date.setDate(date.getDate() + 1);
+    const tomorrow = toDay(date);
+    const next = getTasksOn(tomorrow);
+    const late = getExpiredTasks(tomorrow).length;
+    const nextLines = next.map((task) => `• ${task.title}`);
+    if (late) nextLines.push(`Expired tasks: ${late}`);
+    nextLines.push("Not logged today: sleep, nature");
+    const nextTitle = next.length ? `Little Hours · ${next.length} to do` : "Little Hours · All done";
+    return PinnedNote.show(title, body, nextTitle, nextLines.join("\n"));
+  }
 
   await Notifications.scheduleNotificationAsync({
     identifier: ID, // the same id replaces the old one

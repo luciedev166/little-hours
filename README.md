@@ -12,11 +12,13 @@ And maybe someone else wants that too. If that's you, hi!
 
 ## What's inside
 
-- **Tasks** for today and this week, with a spot for the ones that slipped by
+- **Tasks** for today and this week, with a spot for the ones that slipped by and a **Coming up** list for later weeks
 - **Calendar** to look back on any day and see what you finished
 - **Reflections** with a gentle question and a quiet page to answer it
 - **Journal** with as many entries as you like, photos and little face ratings
 - **Nature and sleep** check-ins
+- **Streaks** for writing and time in nature
+- **Drafts** that save as you write
 - **Me**, where your cat changes with your week (face for mental, pose for physical, a plant for goals)
 - **Insights** for sleep, ratings and time outside
 - **Gentle reminders**, only when they're useful
@@ -51,10 +53,13 @@ Then scan the QR code with Expo Go. The pinned note works a bit differently ther
 
 Your entries are saved on your own device.
 
+> **No backup or export yet.** Uninstalling the app or losing your phone means losing your entries and photos.
+
 ## Future plans
 
 - [ ] A switch between **week mode** and **month mode** (maybe!)
 - [x] Turn it into a real installable app
+- [ ] Backup and export
 - [ ] Design a cover for the app
 - [ ] Home screen widgets (maybe!), like today's tasks or the cat
 - [ ] Replace the cat with my own hand-drawn art

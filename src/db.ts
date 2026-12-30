@@ -41,14 +41,21 @@ export function getWeekTasks() {
 }
 
 // Unfinished, and past its day (or past its week if it has no day)
-export function getExpiredTasks() {
+export function getExpiredTasks(day = today()) {
   return db.getAllSync<Task>(
     `SELECT * FROM tasks
      WHERE completed_at IS NULL AND deleted_at IS NULL
        AND (planned_day < ? OR (planned_day IS NULL AND week_start < ?))
      ORDER BY COALESCE(planned_day, week_start), id`,
-    today(),
-    weekStart()
+    day,
+    weekStart(day)
+  );
+}
+
+export function getTasksOn(day: string) {
+  return db.getAllSync<Task>(
+    "SELECT * FROM tasks WHERE planned_day = ? AND completed_at IS NULL AND deleted_at IS NULL ORDER BY id",
+    day
   );
 }
 
@@ -92,4 +99,14 @@ export function toggleTask(task: Task) {
 
 export function deleteTask(id: number) {
   db.runSync("UPDATE tasks SET deleted_at = ? WHERE id = ?", new Date().toISOString(), id);
+}
+
+// Scheduled for a later week
+export function getUpcomingTasks() {
+  return db.getAllSync<Task>(
+    `SELECT * FROM tasks
+     WHERE completed_at IS NULL AND deleted_at IS NULL AND week_start > ?
+     ORDER BY COALESCE(planned_day, week_start), id`,
+    weekStart()
+  );
 }
