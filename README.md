@@ -1,56 +1,69 @@
-# Welcome to your Expo app 👋
+# Little Hours ♡
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A cozy little planner, journal and mood buddy, with a cat.
 
-## Get started
+> **Still in development!** Little Hours isn't an installable app yet. For now it runs through [Expo Go](https://expo.dev/go).
 
-1. Install dependencies
+## Why I made this
 
-   ```bash
-   npm install
-   ```
+I made this **for myself**. I had a very specific wish: to keep my tasks, my days and how I'm doing **all in one app**, the way *I* like it.
 
-2. Start the app
+And maybe someone else wants that too. If that's you, hi!
 
-   ```bash
-   npx expo start
-   ```
+## What's inside
 
-In the output, you'll find options to open the app in a
+- **Tasks** for today and this week, with a spot for the ones that slipped by
+- **Calendar** to look back on any day and see what you finished
+- **Reflections** with a gentle question and a quiet page to answer it
+- **Journal** with as many entries as you like, photos and little face ratings
+- **Nature and sleep** check-ins
+- **Me**, where your cat changes with your week (face for mental, pose for physical, a plant for goals)
+- **Insights** for sleep, ratings and time outside
+- **Gentle reminders**, only when they're useful
+- **Night mode**, moon included
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Peek inside
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+| Home | Me | Calendar | Night mode |
+|---|---|---|---|
+| <img src="screenshots/home.png" width="200"> | <img src="screenshots/me.png" width="200"> | <img src="screenshots/calendar.png" width="200"> | <img src="screenshots/night.png" width="200"> |
 
-## Get a fresh project
+| Pick a question | Nature, sleep and health | Insights |
+|---|---|---|
+| <img src="screenshots/questions.png" width="200"> | <img src="screenshots/wellbeing.png" width="200"> | <img src="screenshots/insights.png" width="200"> |
 
-When you're ready, run:
+<sub>Screenshots are from a web preview with sample entries, so your phone may look a little different.</sub>
+
+## Try it
+
+You'll need [Node.js](https://nodejs.org) and Expo Go on your phone.
 
 ```bash
-npm run reset-project
+git clone https://github.com/luciedev166/little-hours.git
+cd little-hours
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Then scan the QR code with Expo Go.
 
-### Other setup steps
+Your entries are saved on your own device.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Future plans
 
-## Learn more
+- [ ] A switch between **week mode** and **month mode** (maybe!)
+- [ ] Turn it into a real installable app
 
-To learn more about developing your project with Expo, look at the following resources:
+## Credits and resources
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- [Expo](https://docs.expo.dev) and [React Native](https://reactnative.dev), which the app is built with
+- [Expo Router](https://docs.expo.dev/router/introduction/) for the tabs
+- [Expo SQLite](https://docs.expo.dev/versions/latest/sdk/sqlite/) for saving everything
+- [react-native-svg](https://github.com/software-mansion/react-native-svg) for the cat, faces and doodles
+- [Zen Maru Gothic](https://fonts.google.com/specimen/Zen+Maru+Gothic), the soft rounded font
+- Started from the [create-expo-app](https://www.npmjs.com/package/create-expo-app) template (see [LICENSE](LICENSE))
+- Built with help from [Claude](https://claude.ai)
 
-## Join the community
+---
 
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Made with little hours and lots of ♡
