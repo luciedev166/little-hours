@@ -2,7 +2,7 @@
 
 A cozy little planner, journal and mood buddy, with a cat.
 
-> **Still in development!** Little Hours isn't an installable app yet. For now it runs through [Expo Go](https://expo.dev/go).
+> **[Download the Android app](https://github.com/luciedev166/little-hours/releases/latest)** (still in development, so expect little changes!)
 
 ## Why I made this
 
@@ -36,7 +36,9 @@ And maybe someone else wants that too. If that's you, hi!
 
 ## Try it
 
-You'll need [Node.js](https://nodejs.org) and Expo Go on your phone.
+**On Android:** download `little-hours.apk` from the [latest release](https://github.com/luciedev166/little-hours/releases/latest), open it on your phone, and allow installing if asked.
+
+**From the code:** you'll need [Node.js](https://nodejs.org) and Expo Go on your phone.
 
 ```bash
 git clone https://github.com/luciedev166/little-hours.git
@@ -45,14 +47,17 @@ npm install
 npx expo start
 ```
 
-Then scan the QR code with Expo Go.
+Then scan the QR code with Expo Go. The pinned note works a bit differently there.
 
 Your entries are saved on your own device.
 
 ## Future plans
 
 - [ ] A switch between **week mode** and **month mode** (maybe!)
-- [ ] Turn it into a real installable app
+- [x] Turn it into a real installable app
+- [ ] Design a cover for the app
+- [ ] Home screen widgets (maybe!), like today's tasks or the cat
+- [ ] Replace the cat with my own hand-drawn art
 
 ## Credits and resources
 
