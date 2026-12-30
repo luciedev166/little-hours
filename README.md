@@ -28,9 +28,9 @@ And maybe someone else wants that too. If that's you, hi!
 |---|---|---|---|
 | <img src="screenshots/home.png" width="200"> | <img src="screenshots/me.png" width="200"> | <img src="screenshots/calendar.png" width="200"> | <img src="screenshots/night.png" width="200"> |
 
-| Pick a question | Nature, sleep and health | Insights |
-|---|---|---|
-| <img src="screenshots/questions.png" width="200"> | <img src="screenshots/wellbeing.png" width="200"> | <img src="screenshots/insights.png" width="200"> |
+| Pick a question | Nature, sleep and health | Insights | Cat guide |
+|---|---|---|---|
+| <img src="screenshots/questions.png" width="200"> | <img src="screenshots/wellbeing.png" width="200"> | <img src="screenshots/insights.png" width="200"> | <img src="screenshots/guide.png" width="200"> |
 
 <sub>Screenshots are from a web preview with sample entries, so your phone may look a little different.</sub>
 
