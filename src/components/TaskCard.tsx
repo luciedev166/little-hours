@@ -53,6 +53,19 @@ export default function TaskCard({ heading, tasks, isWeek, onChange }: Props) {
     ]);
   }
 
+  function confirmClear() {
+    const remove = (list: Task[]) => {
+      list.forEach((task) => deleteTask(task.id));
+      resetInput();
+      onChange();
+    };
+    Alert.alert(`Clear ${heading}?`, isWeek ? "This includes today’s tasks in this week." : "These also leave This Week.", [
+      { text: "Cancel", style: "cancel" },
+      { text: "Done only", onPress: () => remove(tasks.filter((task) => task.completed_at)) },
+      { text: "All", style: "destructive", onPress: () => remove(tasks) },
+    ]);
+  }
+
   return (
     <View style={styles.card}>
       <Art name="tape" width={90} style={tapeStyle} />
@@ -125,6 +138,11 @@ export default function TaskCard({ heading, tasks, isWeek, onChange }: Props) {
               <Text style={styles.white}>{editingId === null ? "Add" : "Save"}</Text>
             </Pressable>
           </View>
+          {tasks.length > 0 && (
+            <Pressable style={styles.clear} onPress={confirmClear} hitSlop={8}>
+              <Text style={styles.muted}>Clear list</Text>
+            </Pressable>
+          )}
         </>
       )}
     </View>
@@ -133,6 +151,7 @@ export default function TaskCard({ heading, tasks, isWeek, onChange }: Props) {
 
 const styles = StyleSheet.create({
   card: cardStyle,
+  clear: { alignSelf: "flex-end", marginTop: 14 },
   header: { flexDirection: "row", justifyContent: "space-between" },
   heading: { fontFamily: bold, fontSize: 20, color: colors.text },
   muted: { color: colors.muted },

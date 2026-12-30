@@ -25,6 +25,13 @@ export default function ExpiredCard({ tasks, onChange }: Props) {
     ]);
   }
 
+  function confirmClear() {
+    Alert.alert("Clear all expired tasks?", undefined, [
+      { text: "Cancel", style: "cancel" },
+      { text: "Clear", style: "destructive", onPress: () => { tasks.forEach((task) => deleteTask(task.id)); onChange(); } },
+    ]);
+  }
+
   return (
     <View style={styles.card}>
       <Art name="tape" width={90} style={tapeStyle} />
@@ -85,12 +92,19 @@ export default function ExpiredCard({ tasks, onChange }: Props) {
             )}
           </View>
         ))}
+
+      {open && tasks.length > 0 && (
+        <Pressable style={styles.clear} onPress={confirmClear} hitSlop={8}>
+          <Text style={styles.muted}>Clear list</Text>
+        </Pressable>
+      )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   card: cardStyle,
+  clear: { alignSelf: "flex-end", marginTop: 14 },
   header: { flexDirection: "row", justifyContent: "space-between" },
   heading: { fontFamily: bold, fontSize: 20, color: colors.text },
   muted: { color: colors.muted },

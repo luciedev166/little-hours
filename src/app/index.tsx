@@ -1,5 +1,8 @@
-import { useEffect, useState } from "react";
-import { AppState, KeyboardAvoidingView, ScrollView, StyleSheet, View } from "react-native";
+import { useCallback, useEffect, useState } from "react";
+import { router, useFocusEffect } from "expo-router";
+import Cat from "../components/Cat";
+import { weekMood } from "../mood";
+import { AppState, KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import AnnouncementCard from "../components/AnnouncementCard";
 import ExpiredCard from "../components/ExpiredCard";
 import TaskCard from "../components/TaskCard";
@@ -13,6 +16,9 @@ export default function Index() {
   const [todayTasks, setTodayTasks] = useState(getTodayTasks);
   const [weekTasks, setWeekTasks] = useState(getWeekTasks);
   const [expiredTasks, setExpiredTasks] = useState(getExpiredTasks);
+
+  const [mood, setMood] = useState(weekMood);
+  useFocusEffect(useCallback(() => setMood(weekMood()), []));
 
   function refresh() {
     setTodayTasks(getTodayTasks());
@@ -37,16 +43,18 @@ export default function Index() {
     <Page>
     <KeyboardAvoidingView style={styles.fill} behavior="padding">
       <ScrollView contentContainerStyle={styles.screen} keyboardShouldPersistTaps="handled">
-        <View style={styles.hero}>
-          <View style={styles.fill}>
-            <View style={styles.name}>
-              <Text style={styles.title}>Little Hours</Text>
-              <Art name="leaf" width={28} />
-            </View>
-          </View>
-          <Art name="cat" width={104} />
+        <View style={styles.name}>
+          <Text style={styles.title}>Little Hours</Text>
+          <Art name="leaf" width={28} />
         </View>
-        <DateHeader date={today()} />
+        <DateHeader
+          date={today()}
+          right={
+            <Pressable style={styles.perch} onPress={() => router.push("/me")} accessibilityLabel="Open Me">
+              <Cat mood={mood} width={92} />
+            </Pressable>
+          }
+        />
         <TaskCard heading="Today’s Tasks" tasks={todayTasks} onChange={refresh} />
         <TaskCard heading="This Week" tasks={weekTasks} isWeek onChange={refresh} />
         <ExpiredCard tasks={expiredTasks} onChange={refresh} />
@@ -61,6 +69,6 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   screen: { padding: 20, gap: 24 },
   name: { flexDirection: "row", alignItems: "center", gap: 6 },
-  hero: { flexDirection: "row", alignItems: "center" },
+  perch: { marginLeft: "auto", alignSelf: "flex-end", marginBottom: -5 },
   title: { fontFamily: bold, fontSize: 28, color: colors.text },
 });

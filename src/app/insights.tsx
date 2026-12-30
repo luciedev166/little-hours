@@ -1,6 +1,6 @@
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Modal, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { duration, lastDays, sleepMinutes, TARGET_HOURS } from "../records";
 import SleepInfo from "../components/SleepInfo";
 import { colors } from "../theme";
@@ -18,6 +18,7 @@ export default function Insights() {
   const [month, setMonth] = useState(() => lastDays(30));
   useFocusEffect(useCallback(() => setMonth(lastDays(30)), []));
   const [info, setInfo] = useState(false);
+  const [help, setHelp] = useState(false);
   const week = month.slice(0, 7);
 
   const nights = week.map(sleepMinutes).filter((m): m is number => m !== null);
@@ -36,6 +37,23 @@ export default function Insights() {
   return (
     <Page>
     <ScrollView contentContainerStyle={styles.screen}>
+      <Pressable style={styles.help} onPress={() => setHelp(true)} hitSlop={10} accessibilityLabel="What Insights shows">
+        <Text style={styles.mark}>?</Text>
+      </Pressable>
+      <Modal visible={help} animationType="slide" onRequestClose={() => setHelp(false)}>
+        <Page>
+          <ScrollView contentContainerStyle={[styles.screen, { paddingTop: 48 }]}>
+            <Pressable onPress={() => setHelp(false)} hitSlop={12}>
+              <Text style={{ color: colors.accent, fontSize: 18 }}>‹ Back</Text>
+            </Pressable>
+            <Text style={styles.text}>Insights looks back at your patterns.</Text>
+            {card("Sleep", "Your last 7 days: nights logged, average sleep, and how far under your target you were.")}
+            {card("Day ratings", "Your Physical, Mental and Goals averages for the last 7 and 30 days.")}
+            {card("Rating history", "Each rated day from the last 30 days.")}
+            {card("Nature", "How many days you got outside in the last 7 and 30 days.")}
+          </ScrollView>
+        </Page>
+      </Modal>
       {card(
         "Sleep, last 7 days",
         nights.length === 0
@@ -63,6 +81,8 @@ export default function Insights() {
 }
 
 const styles = StyleSheet.create({
+  help: { alignSelf: "flex-end", width: 32, height: 32, borderRadius: 16, backgroundColor: colors.accent, alignItems: "center", justifyContent: "center", marginBottom: -12 },
+  mark: { color: colors.card, fontSize: 17 },
   link: { color: colors.accent, textDecorationLine: "underline", textAlign: "right" },
   screen: { padding: 20, gap: 24 },
   text: { color: colors.text, lineHeight: 22 },
