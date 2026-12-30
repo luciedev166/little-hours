@@ -53,13 +53,13 @@ Then scan the QR code with Expo Go. The pinned note works a bit differently ther
 
 Your entries are saved on your own device.
 
-> **No backup or export yet.** Uninstalling the app or losing your phone means losing your entries and photos.
+> **Backup:** choose a folder in the Backup card at the bottom of Home. The app saves a copy there when you leave it, and you can restore it after reinstalling. The copy stays on your phone and isn't encrypted, so move a copy elsewhere in case you lose the phone.
 
 ## Future plans
 
 - [ ] A switch between **week mode** and **month mode** (maybe!)
 - [x] Turn it into a real installable app
-- [ ] Backup and export
+- [x] Backup to a folder on your phone
 - [ ] Design a cover for the app
 - [ ] Home screen widgets (maybe!), like today's tasks or the cat
 - [ ] Replace the cat with my own hand-drawn art

@@ -4,6 +4,7 @@ import Cat from "../components/Cat";
 import { weekMood } from "../mood";
 import { AppState, KeyboardAvoidingView, ScrollView, StyleSheet, View } from "react-native";
 import AnnouncementCard from "../components/AnnouncementCard";
+import BackupCard from "../components/BackupCard";
 import ExpiredCard from "../components/ExpiredCard";
 import UpcomingCard from "../components/UpcomingCard";
 import TaskCard from "../components/TaskCard";
@@ -66,6 +67,7 @@ export default function Index() {
         <UpcomingCard tasks={upcomingTasks} onChange={refresh} />
         <ExpiredCard tasks={expiredTasks} onChange={refresh} />
         <AnnouncementCard />
+        <BackupCard />
       </ScrollView>
     </KeyboardAvoidingView>
     </Page>
