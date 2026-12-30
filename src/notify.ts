@@ -7,6 +7,7 @@ import { getDay } from "./records";
 
 const ID = "little-hours";
 const CHANNEL = "planner";
+let asked = false;
 
 // Keep it quiet: no banner or sound
 Notifications.setNotificationHandler({
@@ -29,7 +30,12 @@ export async function updatePinned() {
     hasChannel = false; // some Expo Go versions fail here
   }
 
-  const { status } = await Notifications.requestPermissionsAsync();
+  // Asking briefly leaves and re-enters the app, so only ask once
+  let { status } = await Notifications.getPermissionsAsync();
+  if (status !== "granted" && !asked) {
+    asked = true;
+    ({ status } = await Notifications.requestPermissionsAsync());
+  }
   if (status !== "granted") return;
 
   const todo = getTodayTasks().filter((task) => !task.completed_at);
