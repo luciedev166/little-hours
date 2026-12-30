@@ -3,7 +3,7 @@ import { useCallback, useState } from "react";
 import { Alert, StyleSheet, View } from "react-native";
 import { Announcement, checkAnnouncements, dismiss } from "../announcements";
 import { bold, cardStyle, colors, themed } from "../theme";
-import { Art, Text, Pressable } from "../ui";
+import { Art, Pressable, tapeStyle, Text } from "../ui";
 
 export default function AnnouncementCard() {
   const [items, setItems] = useState(checkAnnouncements);
@@ -11,12 +11,16 @@ export default function AnnouncementCard() {
 
   function open(item: Announcement) {
     if (item.type === "sleep") router.navigate("/insights");
-    else router.navigate({ pathname: "/calendar", params: { jump: String(Date.now()) } });
+    else
+      router.navigate({
+        pathname: "/calendar",
+        params: { jump: String(Date.now()) },
+      });
   }
 
   return (
     <View style={styles.card}>
-      <Art name="ribbon" width={46} style={{ position: "absolute", top: -12, alignSelf: "center" }} />
+      <Art name="tape" width={90} style={tapeStyle} />
       <View style={styles.top}>
         <Text style={styles.heading}>Announcements</Text>
         <Pressable
@@ -26,7 +30,7 @@ export default function AnnouncementCard() {
           onPress={() =>
             Alert.alert(
               "What are announcements?",
-              "Gentle reminders. They show up when:\n\n• nothing has been written or rated for 7 days\n• sleep debt is over 5 hours in the last 7 days\n• it’s Friday or later with no nature time this week\n\nTap one to view it, or ✕ to dismiss it."
+              "Gentle reminders. They show up when:\n\n• nothing has been written or rated for 7 days\n• sleep debt is over 5 hours in the last 7 days\n• it’s Friday or later with no nature time this week\n\nTap one to view it, or ✕ to dismiss it.",
             )
           }
         >
@@ -55,14 +59,35 @@ export default function AnnouncementCard() {
   );
 }
 
-const styles = themed(() => StyleSheet.create({
-  card: { ...cardStyle, gap: 12 },
-  top: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
-  help: { width: 24, height: 24, borderRadius: 12, borderWidth: 1, borderColor: colors.marked, alignItems: "center", justifyContent: "center" },
-  mark: { color: colors.muted, fontSize: 12 },
-  heading: { fontFamily: bold, fontSize: 20, color: colors.text },
-  row: { flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: colors.soft, borderRadius: 14, padding: 12 },
-  grow: { flex: 1 },
-  text: { color: colors.text },
-  muted: { color: colors.muted },
-}));
+const styles = themed(() =>
+  StyleSheet.create({
+    card: { ...cardStyle, gap: 12 },
+    top: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "center",
+    },
+    help: {
+      width: 24,
+      height: 24,
+      borderRadius: 12,
+      borderWidth: 1,
+      borderColor: colors.marked,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    mark: { color: colors.muted, fontSize: 12 },
+    heading: { fontFamily: bold, fontSize: 20, color: colors.text },
+    row: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 12,
+      backgroundColor: colors.soft,
+      borderRadius: 14,
+      padding: 12,
+    },
+    grow: { flex: 1 },
+    text: { color: colors.text },
+    muted: { color: colors.muted },
+  }),
+);
