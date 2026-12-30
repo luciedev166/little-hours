@@ -13,7 +13,7 @@ import Svg, { Defs, LinearGradient, Path, Rect, Stop } from "react-native-svg";
 import { isDark } from "../theme";
 
 // Comfy weather. (The file keeps its old name so nothing else has to change.)
-export const WEATHERS = ["snowy", "rainy", "windy"] as const;
+export const WEATHERS = ["snowy", "rainy", "windy", "none"] as const;
 export type Weather = (typeof WEATHERS)[number];
 
 const db = openDatabaseSync("little-hours.db");
@@ -51,7 +51,7 @@ const layer = (
 ): LayerSpec => ({ shape, count, size, seconds, sway, opacity });
 
 // Far things are small and slow, near ones are bigger
-const LAYERS: Record<Weather, LayerSpec[]> = {
+const LAYERS: Record<Exclude<Weather, "none">, LayerSpec[]> = {
   snowy: [
     layer("snow", 22, 4, 30, 6, 0.6),
     layer("snow", 13, 7, 22, 12, 0.8),
@@ -202,6 +202,7 @@ function Layer({
 
 export default function Sunlight() {
   const now = useWeather();
+  if (now === "none") return null; // a still, quiet page
   const color = isDark
     ? now === "snowy"
       ? "#FFFFFF"
