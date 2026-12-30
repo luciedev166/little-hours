@@ -47,13 +47,13 @@ export default function Insights() {
       </Pressable>
       <SleepInfo visible={info} onClose={() => setInfo(false)} />
       {card(
-        "Reflection averages (out of 5)",
+        "Day ratings (out of 5)",
         `Last 7 days\nPhysical ${average(week, "physical")}, mental ${average(week, "mental")}, goals ${average(week, "goals")}\n\nLast 30 days\nPhysical ${average(month, "physical")}, mental ${average(month, "mental")}, goals ${average(month, "goals")}`
       )}
       {card(
-        "Reflection history",
+        "Rating history",
         history.length === 0
-          ? "No reflections yet."
+          ? "No ratings yet."
           : history.map((d) => `${d.date}: physical ${d.physical ?? "N/A"}, mental ${d.mental ?? "N/A"}, goals ${d.goals ?? "N/A"}`).join("\n")
       )}
       {card("Nature", `Days outdoors this week: ${out(week)}\nIn the last 30 days: ${out(month)}`)}

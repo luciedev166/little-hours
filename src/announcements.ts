@@ -36,7 +36,7 @@ function dueNow() {
 
   const last =
     db.getFirstSync<{ date: string | null }>(
-      "SELECT MAX(date) AS date FROM days WHERE COALESCE(answer, extra, feeling, learned, improve, physical, mental, goals) IS NOT NULL"
+      "SELECT MAX(date) AS date FROM (SELECT date FROM entries UNION SELECT date FROM days WHERE COALESCE(answer, extra, feeling, learned, improve, physical, mental, goals) IS NOT NULL)"
     )?.date ??
     db.getFirstSync<{ value: string }>("SELECT value FROM meta WHERE key = 'first_use'")!.value;
 

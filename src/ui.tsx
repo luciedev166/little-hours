@@ -48,7 +48,7 @@ export function Card({ title, tint, children }: { title: string; tint?: string; 
 }
 
 // Big day number, like a planner page
-export function DateHeader({ date }: { date: string }) {
+export function DateHeader({ date, right }: { date: string; right?: ReactNode }) {
   const day = new Date(`${date}T12:00:00`);
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: 12, borderBottomWidth: 2, borderColor: colors.marked }}>
@@ -57,6 +57,7 @@ export function DateHeader({ date }: { date: string }) {
         <Text style={{ fontFamily: bold, fontSize: 18, color: colors.text }}>{day.toLocaleDateString("en-US", { weekday: "long" })}</Text>
         <Text style={{ color: colors.muted }}>{day.toLocaleDateString("en-US", { month: "long", year: "numeric" })}</Text>
       </View>
+      {right}
     </View>
   );
 }

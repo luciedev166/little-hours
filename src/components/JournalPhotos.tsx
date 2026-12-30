@@ -2,7 +2,7 @@ import { File, Paths } from "expo-file-system";
 import * as ImagePicker from "expo-image-picker";
 import { useState } from "react";
 import { Alert, Image, Modal, Pressable, StyleSheet, View } from "react-native";
-import { Art, Text } from "../ui";
+import { Text } from "../ui";
 import { addPhoto, getPhotos, removePhoto } from "../records";
 import { colors } from "../theme";
 
@@ -14,9 +14,10 @@ type Props = {
   photos: ReturnType<typeof getPhotos>;
   onChange: () => void;
   onAdd?: () => void;
+  entryId?: number;
 };
 
-export default function JournalPhotos({ date, source, photos, onChange, onAdd }: Props) {
+export default function JournalPhotos({ date, source, photos, onChange, onAdd, entryId }: Props) {
   const [viewing, setViewing] = useState<string | null>(null);
 
   async function pick() {
@@ -24,10 +25,10 @@ export default function JournalPhotos({ date, source, photos, onChange, onAdd }:
     if (result.canceled) return;
     try {
       // Keep our own copy, so it stays even if the gallery one is deleted
-      const source = new File(result.assets[0].uri);
-      const name = `journal-${Date.now()}${source.extension || ".jpg"}`;
-      await source.copy(new File(Paths.document, name));
-      addPhoto(date, name, source);
+      const picked = new File(result.assets[0].uri);
+      const name = `journal-${Date.now()}${picked.extension || ".jpg"}`;
+      await picked.copy(new File(Paths.document, name));
+      addPhoto(date, name, source, entryId);
       onAdd?.();
       onChange();
     } catch (error) {
@@ -36,7 +37,7 @@ export default function JournalPhotos({ date, source, photos, onChange, onAdd }:
   }
 
   function confirmRemove(id: number, name: string) {
-    Alert.alert("Remove photo?", "It leaves both journal and nature, but stays in your gallery.", [
+    Alert.alert("Remove photo?", "It stays in your gallery.", [
       { text: "Cancel", style: "cancel" },
       {
         text: "Remove",
@@ -60,7 +61,6 @@ export default function JournalPhotos({ date, source, photos, onChange, onAdd }:
           onLongPress={() => confirmRemove(photo.id, photo.name)}
         >
           <Image source={{ uri: uriOf(photo.name) }} style={styles.thumb} />
-          {source === "journal" && photo.source === "nature" && <Art name="leaf" width={26} style={styles.badge} />}
         </Pressable>
       ))}
       <Pressable style={[styles.thumb, styles.add]} onPress={pick}>
@@ -79,7 +79,6 @@ export default function JournalPhotos({ date, source, photos, onChange, onAdd }:
 const styles = StyleSheet.create({
   grid: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   thumb: { width: 88, height: 88, borderRadius: 14 },
-  badge: { position: "absolute", top: 4, left: 4, backgroundColor: "#FFFFFF", borderRadius: 13 },
   add: { borderWidth: 1, borderColor: colors.accent, borderStyle: "dashed", alignItems: "center", justifyContent: "center" },
   text: { color: colors.accent },
   viewer: { flex: 1, backgroundColor: "rgba(20,30,45,0.95)", justifyContent: "center" },
