@@ -8,7 +8,11 @@
     "scheme": "littlehours",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/expo.icon",
+      "bundleIdentifier": "com.luciedev.littlehours",
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "Little Hours uses the photos you pick for your journal."
+      }
     },
     "android": {
       "adaptiveIcon": {

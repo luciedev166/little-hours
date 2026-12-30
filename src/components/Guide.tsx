@@ -1,4 +1,4 @@
-import { Modal, ScrollView, StyleSheet, View } from "react-native";
+import { Platform, Modal, ScrollView, StyleSheet, View } from "react-native";
 import { bold, colors, themed } from "../theme";
 import { Card, Page, Text, Pressable } from "../ui";
 import Cat from "./Cat";
@@ -38,7 +38,7 @@ export default function Guide({ visible, onClose }: { visible: boolean; onClose:
 }
 
 const styles = themed(() => StyleSheet.create({
-  screen: { padding: 20, paddingTop: 48, gap: 24 },
+  screen: { padding: 20, paddingTop: Platform.OS === "ios" ? 64 : 48, gap: 24 },
   back: { fontSize: 18, color: colors.accent },
   text: { color: colors.text, lineHeight: 22 },
   row: { flexDirection: "row", alignItems: "flex-end" },

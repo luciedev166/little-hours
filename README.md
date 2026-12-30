@@ -40,6 +40,8 @@ And maybe someone else wants that too. If that's you, hi!
 
 **On Android:** download `little-hours.apk` from the [latest release](https://github.com/luciedev166/little-hours/releases/latest), open it on your phone, and allow installing if asked.
 
+**On iPhone (experimental, not tested yet):** run it from the code below. There is no pinned note, and backup is a manual button.
+
 **From the code:** you'll need [Node.js](https://nodejs.org) and Expo Go on your phone.
 
 ```bash

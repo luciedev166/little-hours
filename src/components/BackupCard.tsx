@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Alert, StyleSheet, View } from "react-native";
+import { Alert, Platform, StyleSheet, View } from "react-native";
 import { backupNow, getBackup, pickFolder, restore, useFolder } from "../backup";
 import { bold, cardStyle, colors, themed } from "../theme";
 import { Art, Pressable, tapeStyle, Text } from "../ui";
@@ -32,11 +32,51 @@ export default function BackupCard() {
     ]);
   }
 
+  async function iosBackup() {
+    let picked: Awaited<ReturnType<typeof pickFolder>>;
+    try {
+      picked = await pickFolder();
+    } catch {
+      return; // cancelled
+    }
+    await run(async () => {
+      useFolder(picked.folder);
+      await backupNow();
+      Alert.alert(getBackup()?.last ? "Backup saved ♡" : "Nothing to back up yet");
+    });
+  }
+
+  async function iosRestore() {
+    let picked: Awaited<ReturnType<typeof pickFolder>>;
+    try {
+      picked = await pickFolder();
+    } catch {
+      return;
+    }
+    if (!picked.found) return Alert.alert("No backup in that folder");
+    Alert.alert("Restore this backup?", "It replaces what is in the app now.", [
+      { text: "Cancel", style: "cancel" },
+      { text: "Restore", onPress: () => run(() => restore(picked.folder)) },
+    ]);
+  }
+
   const button = (label: string, onPress: () => void) => (
     <Pressable style={styles.button} onPress={onPress}>
       <Text style={styles.link}>{label}</Text>
     </Pressable>
   );
+
+  if (Platform.OS === "ios") {
+    return (
+      <View style={styles.card}>
+        <Art name="tape" width={90} style={tapeStyle} />
+        <Text style={styles.heading}>Backup</Text>
+        <Text style={styles.muted}>Save a copy to a folder in the Files app. Do this often, and always before deleting the app.</Text>
+        {button("Back up to a folder", iosBackup)}
+        {button("Restore from a folder", iosRestore)}
+      </View>
+    );
+  }
 
   return (
     <View style={styles.card}>

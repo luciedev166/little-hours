@@ -1,3 +1,4 @@
+import { Platform } from "react-native";
 import * as Notifications from "expo-notifications";
 import PinnedNote from "../modules/pinned-note";
 import { checkAnnouncements } from "./announcements";
@@ -20,6 +21,7 @@ Notifications.setNotificationHandler({
 });
 
 export async function updatePinned() {
+  if (Platform.OS !== "android") return;
   let hasChannel = true;
   try {
     await Notifications.setNotificationChannelAsync(CHANNEL, {

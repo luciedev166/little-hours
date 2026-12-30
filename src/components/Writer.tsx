@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Alert, KeyboardAvoidingView, Modal, ScrollView, StyleSheet, View } from "react-native";
+import { Platform, Alert, KeyboardAvoidingView, Modal, ScrollView, StyleSheet, View } from "react-native";
 import { deleteDraft, deleteEntry, draftKey, getDraft, saveDraft, Entry, RATINGS, saveEntry } from "../entries";
 import { addPhoto, getPhotos, movePhotos, removeEntryPhotos } from "../records";
 import { bold, colors, themed } from "../theme";
@@ -102,7 +102,7 @@ export default function Writer({ entry, onClose }: { entry: Entry; onClose: () =
 }
 
 const styles = themed(() => StyleSheet.create({
-  screen: { padding: 24, paddingTop: 48, gap: 18 },
+  screen: { padding: 24, paddingTop: Platform.OS === "ios" ? 64 : 48, gap: 18 },
   bar: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   back: { fontSize: 18, color: colors.accent },
   save: { backgroundColor: colors.accent, borderRadius: 20, paddingHorizontal: 22, paddingVertical: 9 },

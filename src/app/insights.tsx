@@ -1,6 +1,6 @@
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
-import { Modal, ScrollView, StyleSheet, View } from "react-native";
+import { Platform, Modal, ScrollView, StyleSheet, View } from "react-native";
 import { duration, lastDays, sleepMinutes, TARGET_HOURS } from "../records";
 import SleepInfo from "../components/SleepInfo";
 import { colors, themed } from "../theme";
@@ -42,7 +42,7 @@ export default function Insights() {
       </Pressable>
       <Modal visible={help} animationType="slide" onRequestClose={() => setHelp(false)}>
         <Page>
-          <ScrollView contentContainerStyle={[styles.screen, { paddingTop: 48 }]}>
+          <ScrollView contentContainerStyle={[styles.screen, { paddingTop: Platform.OS === "ios" ? 64 : 48 }]}>
             <Pressable onPress={() => setHelp(false)} hitSlop={12}>
               <Text style={{ color: colors.accent, fontSize: 18 }}>‹ Back</Text>
             </Pressable>

@@ -1,6 +1,6 @@
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
-import { StyleSheet, View } from "react-native";
+import { Platform, StyleSheet, View } from "react-native";
 import { parseTime } from "../dates";
 import { updatePinned } from "../notify";
 import { completedOn, Day, duration, getDay, getPhotos, saveDay, sleepMinutes } from "../records";
@@ -213,6 +213,6 @@ const styles = themed(() => StyleSheet.create({
   add: { borderWidth: 1, borderStyle: "dashed", borderColor: colors.accent, borderRadius: 14, padding: 12, alignItems: "center" },
   link: { color: colors.accent },
   tab: { marginLeft: "auto", alignSelf: "flex-end", backgroundColor: colors.accent, borderTopLeftRadius: 14, borderTopRightRadius: 14, paddingHorizontal: 14, paddingVertical: 8 },
-  sheet: { padding: 24, paddingTop: 48, gap: 16 },
+  sheet: { padding: 24, paddingTop: Platform.OS === "ios" ? 64 : 48, gap: 16 },
   doneRow: { color: colors.text, fontSize: 16, paddingBottom: 12, borderBottomWidth: 1, borderColor: colors.marked },
 }));
