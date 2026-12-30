@@ -24,14 +24,31 @@ export type Task = {
 export function getTodayTasks() {
   return db.getAllSync<Task>(
     "SELECT * FROM tasks WHERE planned_day = ? AND deleted_at IS NULL ORDER BY id",
-    today(),
+    today()
   );
 }
 
+// Overdue tasks are left out here because they show under Expired
 export function getWeekTasks() {
   return db.getAllSync<Task>(
-    "SELECT * FROM tasks WHERE week_start = ? AND deleted_at IS NULL ORDER BY planned_day IS NULL, planned_day, id",
+    `SELECT * FROM tasks
+     WHERE week_start = ? AND deleted_at IS NULL
+       AND (completed_at IS NOT NULL OR planned_day IS NULL OR planned_day >= ?)
+     ORDER BY planned_day IS NULL, planned_day, id`,
     weekStart(),
+    today()
+  );
+}
+
+// Unfinished, and past its day (or past its week if it has no day)
+export function getExpiredTasks() {
+  return db.getAllSync<Task>(
+    `SELECT * FROM tasks
+     WHERE completed_at IS NULL AND deleted_at IS NULL
+       AND (planned_day < ? OR (planned_day IS NULL AND week_start < ?))
+     ORDER BY COALESCE(planned_day, week_start), id`,
+    today(),
+    weekStart()
   );
 }
 
@@ -39,17 +56,29 @@ export function addTask(title: string, day: string | null) {
   db.runSync(
     "INSERT INTO tasks (title, week_start, planned_day) VALUES (?, ?, ?)",
     title,
-    weekStart(),
-    day,
+    weekStart(day ?? undefined),
+    day
   );
 }
 
 export function updateTask(id: number, title: string, day: string | null) {
+  db.runSync("UPDATE tasks SET title = ?, planned_day = ? WHERE id = ?", title, day, id);
+}
+
+export function rescheduleTask(id: number, day: string) {
   db.runSync(
-    "UPDATE tasks SET title = ?, planned_day = ? WHERE id = ?",
-    title,
+    "UPDATE tasks SET planned_day = ?, week_start = ? WHERE id = ?",
     day,
-    id,
+    weekStart(day),
+    id
+  );
+}
+
+export function moveToWeek(id: number) {
+  db.runSync(
+    "UPDATE tasks SET planned_day = NULL, week_start = ? WHERE id = ?",
+    weekStart(),
+    id
   );
 }
 
@@ -57,14 +86,10 @@ export function toggleTask(task: Task) {
   db.runSync(
     "UPDATE tasks SET completed_at = ? WHERE id = ?",
     task.completed_at ? null : new Date().toISOString(),
-    task.id,
+    task.id
   );
 }
 
 export function deleteTask(id: number) {
-  db.runSync(
-    "UPDATE tasks SET deleted_at = ? WHERE id = ?",
-    new Date().toISOString(),
-    id,
-  );
+  db.runSync("UPDATE tasks SET deleted_at = ? WHERE id = ?", new Date().toISOString(), id);
 }

@@ -10,19 +10,36 @@ export function today() {
 }
 
 // Weeks start on Monday
-export function weekStart() {
-  const date = new Date();
-  date.setDate(date.getDate() - ((date.getDay() + 6) % 7));
-  return toDay(date);
+function monday(date: Date) {
+  const result = new Date(date);
+  result.setDate(result.getDate() - ((result.getDay() + 6) % 7));
+  return result;
 }
 
-export function weekDays() {
-  const monday = new Date();
-  monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
+// "2026-12-30" -> the Monday of that week. Uses today if no day is given.
+export function weekStart(day?: string) {
+  return toDay(monday(day ? new Date(`${day}T12:00:00`) : new Date()));
+}
 
-  return ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((label, i) => {
-    const date = new Date(monday);
-    date.setDate(monday.getDate() + i);
-    return { label, value: toDay(date) };
-  });
+function addDays(date: Date, count: number) {
+  const result = new Date(date);
+  result.setDate(result.getDate() + count);
+  return result;
+}
+
+const names = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+function toChoice(date: Date) {
+  return { label: names[date.getDay()], value: toDay(date) };
+}
+
+// Monday to Sunday of this week
+export function weekDays() {
+  const start = monday(new Date());
+  return [0, 1, 2, 3, 4, 5, 6].map((i) => toChoice(addDays(start, i)));
+}
+
+// Today and the six days after it
+export function nextDays() {
+  return [0, 1, 2, 3, 4, 5, 6].map((i) => toChoice(addDays(new Date(), i)));
 }

@@ -1,22 +1,11 @@
 import { useState } from "react";
-import {
-  Alert,
-  Pressable,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
+import { Alert, Pressable, StyleSheet, View } from "react-native";
 import { today, weekDays } from "../dates";
 import { addTask, deleteTask, Task, toggleTask, updateTask } from "../db";
-import { colors } from "../theme";
+import { bold, cardStyle, colors } from "../theme";
+import { Art, tapeStyle, Text, TextInput } from "../ui";
 
-type Props = {
-  heading: string;
-  tasks: Task[];
-  isWeek?: boolean;
-  onChange: () => void;
-};
+type Props = { heading: string; tasks: Task[]; isWeek?: boolean; onChange: () => void };
 
 export default function TaskCard({ heading, tasks, isWeek, onChange }: Props) {
   const [open, setOpen] = useState(true);
@@ -25,10 +14,7 @@ export default function TaskCard({ heading, tasks, isWeek, onChange }: Props) {
   const [editingId, setEditingId] = useState<number | null>(null);
 
   const days = weekDays();
-  const choices = [
-    { label: "Any day", value: null },
-    ...days.filter((d) => d.value >= today()),
-  ];
+  const choices = [{ label: "Any day", value: null }, ...days.filter((d) => d.value >= today())];
   const doneCount = tasks.filter((task) => task.completed_at).length;
 
   function resetInput() {
@@ -69,12 +55,11 @@ export default function TaskCard({ heading, tasks, isWeek, onChange }: Props) {
 
   return (
     <View style={styles.card}>
+      <Art name="tape" width={90} style={tapeStyle} />
       <Pressable style={styles.header} onPress={() => setOpen(!open)}>
         <Text style={styles.heading}>{heading}</Text>
         <Text style={styles.muted}>
-          {isWeek
-            ? `${tasks.length - doneCount} left`
-            : `${doneCount}/${tasks.length}`}{" "}
+          {isWeek ? `${tasks.length - doneCount} left` : `${doneCount}/${tasks.length}`}{" "}
           {open ? "▲" : "▼"}
         </Text>
       </Pressable>
@@ -91,20 +76,15 @@ export default function TaskCard({ heading, tasks, isWeek, onChange }: Props) {
                 }}
               >
                 <View style={[styles.box, task.completed_at && styles.filled]}>
-                  <Text style={styles.white}>
-                    {task.completed_at ? "✓" : ""}
-                  </Text>
+                  <Text style={styles.white}>{task.completed_at ? "✓" : ""}</Text>
                 </View>
                 <View style={styles.grow}>
-                  <Text
-                    style={[styles.task, task.completed_at && styles.taskDone]}
-                  >
+                  <Text style={[styles.task, task.completed_at && styles.taskDone]}>
                     {task.title}
                   </Text>
                   {isWeek && (
                     <Text style={styles.small}>
-                      {days.find((d) => d.value === task.planned_day)?.label ??
-                        "Any day"}
+                      {days.find((d) => d.value === task.planned_day)?.label ?? "Any day"}
                     </Text>
                   )}
                 </View>
@@ -126,9 +106,7 @@ export default function TaskCard({ heading, tasks, isWeek, onChange }: Props) {
                   style={[styles.chip, day === c.value && styles.filled]}
                   onPress={() => setDay(c.value)}
                 >
-                  <Text style={day === c.value ? styles.white : styles.muted}>
-                    {c.label}
-                  </Text>
+                  <Text style={day === c.value ? styles.white : styles.muted}>{c.label}</Text>
                 </Pressable>
               ))}
             </View>
@@ -144,9 +122,7 @@ export default function TaskCard({ heading, tasks, isWeek, onChange }: Props) {
               placeholderTextColor={colors.muted}
             />
             <Pressable style={styles.button} onPress={saveTask}>
-              <Text style={styles.white}>
-                {editingId === null ? "Add" : "Save"}
-              </Text>
+              <Text style={styles.white}>{editingId === null ? "Add" : "Save"}</Text>
             </Pressable>
           </View>
         </>
@@ -156,19 +132,14 @@ export default function TaskCard({ heading, tasks, isWeek, onChange }: Props) {
 }
 
 const styles = StyleSheet.create({
-  card: {
-    backgroundColor: colors.card,
-    borderRadius: 24,
-    padding: 18,
-    elevation: 2,
-  },
+  card: cardStyle,
   header: { flexDirection: "row", justifyContent: "space-between" },
-  heading: { fontSize: 20, color: colors.text },
+  heading: { fontFamily: bold, fontSize: 20, color: colors.text },
   muted: { color: colors.muted },
   small: { fontSize: 12, color: colors.muted },
   white: { color: colors.card },
   row: { flexDirection: "row", alignItems: "center", gap: 12, marginTop: 16 },
-  toggle: { flex: 1, flexDirection: "row", alignItems: "center", gap: 12 },
+  toggle: { borderBottomWidth: 1, borderColor: colors.marked, paddingBottom: 8, flex: 1, flexDirection: "row", alignItems: "center", gap: 12 },
   grow: { flex: 1 },
   box: {
     width: 26,
@@ -184,18 +155,7 @@ const styles = StyleSheet.create({
   taskDone: { color: colors.muted, textDecorationLine: "line-through" },
   icon: { fontSize: 18, color: colors.muted },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 16 },
-  chip: {
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: colors.soft,
-    padding: 8,
-  },
-  input: {
-    flex: 1,
-    backgroundColor: colors.soft,
-    borderRadius: 14,
-    padding: 12,
-    color: colors.text,
-  },
+  chip: { borderRadius: 12, borderWidth: 1, borderColor: colors.soft, padding: 8 },
+  input: { flex: 1, backgroundColor: colors.soft, borderRadius: 14, padding: 12, color: colors.text },
   button: { backgroundColor: colors.accent, borderRadius: 14, padding: 12 },
 });

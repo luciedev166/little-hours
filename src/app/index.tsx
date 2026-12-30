@@ -1,48 +1,66 @@
-import { useState } from "react";
-import {
-  KeyboardAvoidingView,
-  ScrollView,
-  StyleSheet,
-  Text,
-} from "react-native";
+import { useEffect, useState } from "react";
+import { AppState, KeyboardAvoidingView, ScrollView, StyleSheet, View } from "react-native";
+import AnnouncementCard from "../components/AnnouncementCard";
+import ExpiredCard from "../components/ExpiredCard";
 import TaskCard from "../components/TaskCard";
-import { getTodayTasks, getWeekTasks } from "../db";
-import { colors } from "../theme";
+import { today } from "../dates";
+import { getExpiredTasks, getTodayTasks, getWeekTasks } from "../db";
+import { updatePinned } from "../notify";
+import { bold, colors } from "../theme";
+import { Art, DateHeader, Page, Text } from "../ui";
 
 export default function Index() {
   const [todayTasks, setTodayTasks] = useState(getTodayTasks);
   const [weekTasks, setWeekTasks] = useState(getWeekTasks);
+  const [expiredTasks, setExpiredTasks] = useState(getExpiredTasks);
 
   function refresh() {
     setTodayTasks(getTodayTasks());
     setWeekTasks(getWeekTasks());
+    setExpiredTasks(getExpiredTasks());
   }
 
+  // Update the notification whenever tasks change
+  useEffect(() => {
+    updatePinned().catch(console.warn);
+  }, [todayTasks, weekTasks, expiredTasks]);
+
+  // Reload when you come back to the app, in case the date changed
+  useEffect(() => {
+    const listener = AppState.addEventListener("change", (state) => {
+      if (state === "active") refresh();
+    });
+    return () => listener.remove();
+  }, []);
+
   return (
+    <Page>
     <KeyboardAvoidingView style={styles.fill} behavior="padding">
-      <ScrollView
-        contentContainerStyle={styles.screen}
-        keyboardShouldPersistTaps="handled"
-      >
-        <Text style={styles.title}>Little Hours ♡</Text>
-        <TaskCard
-          heading="Today’s Tasks"
-          tasks={todayTasks}
-          onChange={refresh}
-        />
-        <TaskCard
-          heading="This Week"
-          tasks={weekTasks}
-          isWeek
-          onChange={refresh}
-        />
+      <ScrollView contentContainerStyle={styles.screen} keyboardShouldPersistTaps="handled">
+        <View style={styles.hero}>
+          <View style={styles.fill}>
+            <View style={styles.name}>
+              <Text style={styles.title}>Little Hours</Text>
+              <Art name="leaf" width={28} />
+            </View>
+          </View>
+          <Art name="cat" width={104} />
+        </View>
+        <DateHeader date={today()} />
+        <TaskCard heading="Today’s Tasks" tasks={todayTasks} onChange={refresh} />
+        <TaskCard heading="This Week" tasks={weekTasks} isWeek onChange={refresh} />
+        <ExpiredCard tasks={expiredTasks} onChange={refresh} />
+        <AnnouncementCard />
       </ScrollView>
     </KeyboardAvoidingView>
+    </Page>
   );
 }
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
-  screen: { padding: 20, gap: 16 },
-  title: { fontSize: 30, color: colors.text },
+  screen: { padding: 20, gap: 24 },
+  name: { flexDirection: "row", alignItems: "center", gap: 6 },
+  hero: { flexDirection: "row", alignItems: "center" },
+  title: { fontFamily: bold, fontSize: 28, color: colors.text },
 });
