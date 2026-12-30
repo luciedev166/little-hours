@@ -47,7 +47,8 @@ function Screens() {
             borderTopLeftRadius: 14,
             borderTopRightRadius: 14,
             overflow: "hidden",
-            marginHorizontal: 3,
+            marginHorizontal: 1,
+            paddingHorizontal: 0,
             marginTop: 6,
           },
           tabBarStyle: {
@@ -56,13 +57,14 @@ function Screens() {
             borderBottomColor: colors.marked,
             elevation: 0,
           },
-          tabBarLabelStyle: { fontSize: 14, fontFamily: bold },
+          tabBarLabelStyle: { fontSize: 12, fontFamily: bold, marginStart: 0, marginEnd: 0 },
           sceneStyle: { backgroundColor: colors.background },
         }}
       >
         <Tabs.Screen name="index" options={{ title: "Home" }} />
         <Tabs.Screen name="me" options={{ title: "Me" }} />
         <Tabs.Screen name="calendar" options={{ title: "Calendar" }} />
+        <Tabs.Screen name="streaks" options={{ title: "Streaks" }} />
         <Tabs.Screen name="insights" options={{ title: "Insights" }} />
       </Tabs>
     </>

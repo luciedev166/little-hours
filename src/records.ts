@@ -1,3 +1,4 @@
+import { File, Paths } from "expo-file-system";
 import { openDatabaseSync } from "expo-sqlite";
 import { toDay } from "./dates";
 
@@ -142,6 +143,11 @@ export function movePhotos(from: number, to: number) {
 }
 
 export function removeEntryPhotos(entryId: number) {
+  // Delete our copies too, so they don't keep taking up space
+  for (const photo of getPhotos("", entryId)) {
+    const file = new File(Paths.document, photo.name);
+    if (file.exists) file.delete();
+  }
   db.runSync("DELETE FROM photos WHERE entry_id = ?", entryId);
 }
 
