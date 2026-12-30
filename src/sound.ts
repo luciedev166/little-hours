@@ -17,7 +17,7 @@ export type Sound = keyof typeof effects;
 
 // music.mp3 is not on GitHub, so the app also has to work without it
 // @ts-ignore: Metro adds require.context
-const files = require.context("../assets/sounds", false, /music\.mp3$/);
+const files = require.context("../assets/sounds", false, /sb_hymn\.mp3$/);
 const music = files.keys().length ? createAudioPlayer(files(files.keys()[0])) : null;
 if (music) {
   music.loop = true;
