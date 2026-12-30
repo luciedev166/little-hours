@@ -1,6 +1,9 @@
-import { ReactNode } from "react";
-import { StyleProp, StyleSheet, Text as RNText, TextInput as RNTextInput, TextInputProps, TextProps, View, ViewStyle } from "react-native";
+import { ReactNode, useState } from "react";
+import { Pressable as RNPressable, PressableProps, StyleProp, StyleSheet, Text as RNText, TextInput as RNTextInput, TextInputProps, TextProps, View, ViewStyle } from "react-native";
+import Animated from "react-native-reanimated";
 import Svg, { Defs, Path, Pattern, Rect, SvgXml } from "react-native-svg";
+import Sunlight from "./components/Sunlight";
+import { play, Sound } from "./sound";
 import { bold, cardStyle, colors, font } from "./theme";
 
 // Every screen uses these, so the font is set in one place
@@ -10,6 +13,22 @@ export function Text({ style, ...props }: TextProps) {
 
 export function TextInput({ style, ...props }: TextInputProps) {
   return <RNTextInput {...props} style={[{ fontFamily: font, color: colors.text }, style]} />;
+}
+
+const Squishy = Animated.createAnimatedComponent(RNPressable);
+
+// A button that squishes a little and makes a soft sound
+export function Pressable({ sound = "tap", style, onPress, onPressIn, onPressOut, ...props }: Omit<PressableProps, "style"> & { sound?: Sound; style?: StyleProp<ViewStyle> }) {
+  const [down, setDown] = useState(false);
+  return (
+    <Squishy
+      {...props}
+      onPress={(e) => { onPress?.(e); play(sound); }}
+      onPressIn={(e) => { setDown(true); onPressIn?.(e); }}
+      onPressOut={(e) => { setDown(false); onPressOut?.(e); }}
+      style={[style, { transform: [{ scale: down ? 0.94 : 1 }], transitionProperty: "transform", transitionDuration: 140 }]}
+    />
+  );
 }
 
 // Our own little drawings
@@ -82,6 +101,7 @@ export function Page({ children }: { children: ReactNode }) {
           <Path d="M20 0H0V20" stroke={colors.line} strokeWidth={1} fill="none" />
         </Tiles>
       </View>
+      <Sunlight />
       <View style={{ flex: 1 }}>{children}</View>
       <View style={{ height: 20, opacity: 0.6 }}>
         <Tiles id="check" size={20}>

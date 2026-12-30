@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { Alert, KeyboardAvoidingView, Modal, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Alert, KeyboardAvoidingView, Modal, ScrollView, StyleSheet, View } from "react-native";
 import { deleteEntry, Entry, RATINGS, saveEntry } from "../entries";
 import { addPhoto, getPhotos, movePhotos, removeEntryPhotos } from "../records";
 import { bold, colors, themed } from "../theme";
-import { Page, Text, TextInput } from "../ui";
+import { Page, Text, TextInput, Pressable } from "../ui";
 import Face from "./Face";
 import JournalPhotos from "./JournalPhotos";
 

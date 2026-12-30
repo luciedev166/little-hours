@@ -40,7 +40,7 @@ export const getDark = () => isDark;
 export function toggleTheme() {
   isDark = !isDark;
   Object.assign(colors, isDark ? night : light);
-  Object.assign(cardStyle, { backgroundColor: colors.card, borderColor: colors.marked });
+  Object.assign(cardStyle, { backgroundColor: colors.card, borderColor: colors.marked, boxShadow: shadow() });
   db.runSync("INSERT OR REPLACE INTO settings VALUES ('theme', ?)", isDark ? "dark" : "light");
   listeners.forEach((listener) => listener());
 }
@@ -56,11 +56,16 @@ export function themed<T extends object>(make: () => T): T {
 export const font = "ZenMaruGothic_500Medium";
 export const bold = "ZenMaruGothic_700Bold";
 
+// A warm, soft shadow by day and a deeper one at night
+function shadow() {
+  return isDark ? "0px 6px 18px rgba(5, 8, 20, 0.45)" : "0px 6px 18px rgba(160, 112, 70, 0.18)";
+}
+
 export const cardStyle = {
   backgroundColor: colors.card,
   borderRadius: 12,
   borderWidth: 1.5,
   borderColor: colors.marked,
   padding: 18,
-  elevation: 2,
+  boxShadow: shadow(),
 };

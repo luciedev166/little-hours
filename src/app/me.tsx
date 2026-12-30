@@ -1,13 +1,15 @@
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { ScrollView, StyleSheet, View } from "react-native";
 import Cat from "../components/Cat";
 import Face from "../components/Face";
 import Guide from "../components/Guide";
+import { setWeather, useWeather, WEATHERS } from "../components/Sunlight";
 import { RATINGS } from "../entries";
 import { Mood, weekMood } from "../mood";
+import { isOn, setOn } from "../sound";
 import { bold, colors, themed } from "../theme";
-import { Card, Page, Text } from "../ui";
+import { Card, Page, Text, Pressable } from "../ui";
 
 const fills = ["#F4C2C2", "#F9D5B5", "#FFEBA8", "#CFE8C4", "#BFD8F5"];
 
@@ -22,6 +24,8 @@ function caption({ physical, mental, goals }: Mood) {
 export default function Me() {
   const [mood, setMood] = useState(weekMood);
   const [help, setHelp] = useState(false);
+  const [audio, setAudio] = useState(() => ({ music: isOn("music"), sounds: isOn("sounds") }));
+  const weather = useWeather();
   useFocusEffect(useCallback(() => setMood(weekMood()), []));
 
   return (
@@ -49,6 +53,27 @@ export default function Me() {
             );
           })}
         </Card>
+        <View style={styles.row}>
+          {WEATHERS.map((name) => (
+            <Pressable key={name} style={[styles.audio, weather === name && { backgroundColor: colors.marked }]} onPress={() => setWeather(name)}>
+              <Text>{name[0].toUpperCase() + name.slice(1)}</Text>
+            </Pressable>
+          ))}
+        </View>
+        <View style={styles.row}>
+          {(["music", "sounds"] as const).map((key) => (
+            <Pressable
+              key={key}
+              style={styles.audio}
+              onPress={() => {
+                setOn(key, !audio[key]);
+                setAudio({ ...audio, [key]: !audio[key] });
+              }}
+            >
+              <Text>{key === "music" ? "♪ Music" : "Button sounds"} {audio[key] ? "on" : "off"}</Text>
+            </Pressable>
+          ))}
+        </View>
       </ScrollView>
       <Guide visible={help} onClose={() => setHelp(false)} />
     </Page>
@@ -57,6 +82,7 @@ export default function Me() {
 
 const styles = themed(() => StyleSheet.create({
   screen: { padding: 20, gap: 28 },
+  audio: { flex: 1, alignItems: "center", padding: 12, borderRadius: 14, borderWidth: 1.5, borderColor: colors.marked, backgroundColor: colors.card },
   center: { alignItems: "center", gap: 12 },
   help: { alignSelf: "flex-end", width: 32, height: 32, borderRadius: 16, backgroundColor: colors.accent, alignItems: "center", justifyContent: "center" },
   mark: { fontFamily: bold, color: colors.card, fontSize: 17 },

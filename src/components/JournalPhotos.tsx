@@ -2,7 +2,7 @@ import { File, Paths } from "expo-file-system";
 import * as ImagePicker from "expo-image-picker";
 import { useState } from "react";
 import { Alert, Image, Modal, Pressable, StyleSheet, View } from "react-native";
-import { Text } from "../ui";
+import { Pressable as SoftPressable, Text } from "../ui";
 import { addPhoto, getPhotos, removePhoto } from "../records";
 import { colors, themed } from "../theme";
 
@@ -55,17 +55,17 @@ export default function JournalPhotos({ date, source, photos, onChange, onAdd, e
   return (
     <View style={styles.grid}>
       {photos.map((photo) => (
-        <Pressable
+        <SoftPressable
           key={photo.id}
           onPress={() => setViewing(photo.name)}
           onLongPress={() => confirmRemove(photo.id, photo.name)}
         >
           <Image source={{ uri: uriOf(photo.name) }} style={styles.thumb} />
-        </Pressable>
+        </SoftPressable>
       ))}
-      <Pressable style={[styles.thumb, styles.add]} onPress={pick}>
+      <SoftPressable style={[styles.thumb, styles.add]} onPress={pick}>
         <Text style={styles.text}>+ Photo</Text>
-      </Pressable>
+      </SoftPressable>
 
       <Modal visible={viewing !== null} transparent onRequestClose={() => setViewing(null)}>
         <Pressable style={styles.viewer} onPress={() => setViewing(null)}>

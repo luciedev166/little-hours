@@ -8,11 +8,14 @@ import { StatusBar } from "expo-status-bar";
 import { useEffect, useSyncExternalStore } from "react";
 import { AppState } from "react-native";
 import { updatePinned } from "../notify";
+import { play, startAudio } from "../sound";
 import { bold, colors, getDark, isDark, subscribe } from "../theme";
 
 export default function RootLayout() {
   const dark = useSyncExternalStore(subscribe, getDark);
   const [loaded] = useFonts({ ZenMaruGothic_500Medium, ZenMaruGothic_700Bold });
+
+  useEffect(startAudio, []);
 
   // Update the pinned notification on opening and on leaving the app
   useEffect(() => {
@@ -34,6 +37,7 @@ function Screens() {
     <>
       <StatusBar style={isDark ? "light" : "dark"} />
       <Tabs
+        screenListeners={{ tabPress: () => play("tap") }}
         screenOptions={{
           headerShown: false,
           tabBarPosition: "top",

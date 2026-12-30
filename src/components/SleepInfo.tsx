@@ -1,7 +1,7 @@
-import { Modal, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Modal, ScrollView, StyleSheet, View } from "react-native";
 import { TARGET_HOURS } from "../records";
 import { colors, themed } from "../theme";
-import { Art, Card, Page, Text } from "../ui";
+import { Art, Card, Page, Text, Pressable } from "../ui";
 
 export default function SleepInfo({ visible, onClose }: { visible: boolean; onClose: () => void }) {
   const card = (title: string, body: string) => (

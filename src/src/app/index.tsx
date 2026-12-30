@@ -1,0 +1,79 @@
+import { useCallback, useEffect, useState } from "react";
+import { router, useFocusEffect } from "expo-router";
+import Cat from "../components/Cat";
+import { weekMood } from "../mood";
+import { AppState, KeyboardAvoidingView, ScrollView, StyleSheet, View } from "react-native";
+import AnnouncementCard from "../components/AnnouncementCard";
+import ExpiredCard from "../components/ExpiredCard";
+import TaskCard from "../components/TaskCard";
+import { today } from "../dates";
+import { getExpiredTasks, getTodayTasks, getWeekTasks } from "../db";
+import { updatePinned } from "../notify";
+import { bold, colors, isDark, toggleTheme, themed } from "../theme";
+import { Art, DateHeader, Page, Text, Pressable } from "../ui";
+
+export default function Index() {
+  const [todayTasks, setTodayTasks] = useState(getTodayTasks);
+  const [weekTasks, setWeekTasks] = useState(getWeekTasks);
+  const [expiredTasks, setExpiredTasks] = useState(getExpiredTasks);
+
+  const [mood, setMood] = useState(weekMood);
+  useFocusEffect(useCallback(() => setMood(weekMood()), []));
+
+  function refresh() {
+    setTodayTasks(getTodayTasks());
+    setWeekTasks(getWeekTasks());
+    setExpiredTasks(getExpiredTasks());
+  }
+
+  // Update the notification whenever tasks change
+  useEffect(() => {
+    updatePinned().catch(console.warn);
+  }, [todayTasks, weekTasks, expiredTasks]);
+
+  // Reload when you come back to the app, in case the date changed
+  useEffect(() => {
+    const listener = AppState.addEventListener("change", (state) => {
+      if (state === "active") refresh();
+    });
+    return () => listener.remove();
+  }, []);
+
+  return (
+    <Page>
+    <KeyboardAvoidingView style={styles.fill} behavior="padding">
+      <ScrollView contentContainerStyle={styles.screen} keyboardShouldPersistTaps="handled">
+        <View style={styles.name}>
+          <Text style={styles.title}>Little Hours</Text>
+          <Art name="leaf" width={28} />
+          <Pressable style={styles.mode} onPress={toggleTheme} hitSlop={10} accessibilityLabel={isDark ? "Switch to light mode" : "Switch to dark mode"}>
+            <Text style={styles.modeIcon}>{isDark ? "☀︎" : "☾"}</Text>
+          </Pressable>
+        </View>
+        <DateHeader
+          date={today()}
+          right={
+            <Pressable style={styles.perch} onPress={() => router.push("/me")} accessibilityLabel="Open Me">
+              <Cat mood={mood} width={92} />
+            </Pressable>
+          }
+        />
+        <TaskCard heading="Today’s Tasks" tasks={todayTasks} onChange={refresh} />
+        <TaskCard heading="This Week" tasks={weekTasks} isWeek onChange={refresh} />
+        <ExpiredCard tasks={expiredTasks} onChange={refresh} />
+        <AnnouncementCard />
+      </ScrollView>
+    </KeyboardAvoidingView>
+    </Page>
+  );
+}
+
+const styles = themed(() => StyleSheet.create({
+  fill: { flex: 1 },
+  screen: { padding: 20, gap: 24 },
+  name: { flexDirection: "row", alignItems: "center", gap: 6 },
+  mode: { marginLeft: "auto", width: 36, height: 36, borderRadius: 18, borderWidth: 1, borderColor: colors.marked, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" },
+  modeIcon: { fontSize: 18, color: colors.accent },
+  perch: { marginLeft: "auto", alignSelf: "flex-end", marginBottom: -5 },
+  title: { fontFamily: bold, fontSize: 28, color: colors.text },
+}));

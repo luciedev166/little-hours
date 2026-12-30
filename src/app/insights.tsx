@@ -1,10 +1,10 @@
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
-import { Modal, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Modal, ScrollView, StyleSheet, View } from "react-native";
 import { duration, lastDays, sleepMinutes, TARGET_HOURS } from "../records";
 import SleepInfo from "../components/SleepInfo";
 import { colors, themed } from "../theme";
-import { Card, Page, Text } from "../ui";
+import { Card, Page, Text, Pressable } from "../ui";
 
 type Entry = ReturnType<typeof lastDays>[number];
 

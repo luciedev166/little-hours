@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { router, useFocusEffect } from "expo-router";
 import Cat from "../components/Cat";
 import { weekMood } from "../mood";
-import { AppState, KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { AppState, KeyboardAvoidingView, ScrollView, StyleSheet, View } from "react-native";
 import AnnouncementCard from "../components/AnnouncementCard";
 import ExpiredCard from "../components/ExpiredCard";
 import TaskCard from "../components/TaskCard";
@@ -10,7 +10,7 @@ import { today } from "../dates";
 import { getExpiredTasks, getTodayTasks, getWeekTasks } from "../db";
 import { updatePinned } from "../notify";
 import { bold, colors, isDark, toggleTheme, themed } from "../theme";
-import { Art, DateHeader, Page, Text } from "../ui";
+import { Art, DateHeader, Page, Text, Pressable } from "../ui";
 
 export default function Index() {
   const [todayTasks, setTodayTasks] = useState(getTodayTasks);

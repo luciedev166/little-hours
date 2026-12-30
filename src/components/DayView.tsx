@@ -1,10 +1,10 @@
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
-import { Pressable, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { updatePinned } from "../notify";
 import { completedOn, Day, duration, getDay, getPhotos, saveDay, sleepMinutes } from "../records";
 import { bold, colors, themed } from "../theme";
-import { Card, DateHeader, Text, TextInput } from "../ui";
+import { Card, DateHeader, Text, TextInput, Pressable } from "../ui";
 import JournalPhotos from "./JournalPhotos";
 import Reflection from "./Reflection";
 import { Modal, ScrollView } from "react-native";

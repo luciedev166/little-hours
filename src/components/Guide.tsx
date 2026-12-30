@@ -1,6 +1,6 @@
-import { Modal, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Modal, ScrollView, StyleSheet, View } from "react-native";
 import { bold, colors, themed } from "../theme";
-import { Card, Page, Text } from "../ui";
+import { Card, Page, Text, Pressable } from "../ui";
 import Cat from "./Cat";
 
 const GUIDE = [

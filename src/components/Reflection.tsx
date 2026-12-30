@@ -1,7 +1,7 @@
 import { ReactNode, useState } from "react";
-import { Modal, Pressable, ScrollView, StyleSheet } from "react-native";
+import { Modal, ScrollView, StyleSheet } from "react-native";
 import { colors, themed } from "../theme";
-import { Card, Page, Text } from "../ui";
+import { Card, Page, Text, Pressable } from "../ui";
 
 const PROMPTS = [
   "What is something good that happened today, however small?",

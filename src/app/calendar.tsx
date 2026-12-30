@@ -1,7 +1,7 @@
 import { useFocusEffect, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
-import { KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, View } from "react-native";
-import { Art, Page, tapeStyle, Text } from "../ui";
+import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from "react-native";
+import { Art, Page, tapeStyle, Text, Pressable } from "../ui";
 import DayView from "../components/DayView";
 import { today, toDay } from "../dates";
 import { markedDates } from "../records";

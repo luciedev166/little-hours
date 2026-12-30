@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { Alert, Pressable, StyleSheet, View } from "react-native";
+import { Alert, StyleSheet, View } from "react-native";
 import { nextDays } from "../dates";
 import { deleteTask, moveToWeek, rescheduleTask, Task } from "../db";
 import { bold, cardStyle, colors, themed } from "../theme";
-import { Art, tapeStyle, Text } from "../ui";
+import { Art, tapeStyle, Text, Pressable } from "../ui";
 
 type Props = { tasks: Task[]; onChange: () => void };
 

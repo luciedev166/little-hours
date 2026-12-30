@@ -36,6 +36,9 @@ yarn-error.*
 # typescript
 *.tsbuildinfo
 
+# not mine to share
+assets/sounds/music.mp3
+
 example
 
 # generated native folders

@@ -1,9 +1,9 @@
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
-import { Alert, Pressable, StyleSheet, View } from "react-native";
+import { Alert, StyleSheet, View } from "react-native";
 import { Announcement, checkAnnouncements, dismiss } from "../announcements";
 import { bold, cardStyle, colors, themed } from "../theme";
-import { Art, Text } from "../ui";
+import { Art, Text, Pressable } from "../ui";
 
 export default function AnnouncementCard() {
   const [items, setItems] = useState(checkAnnouncements);

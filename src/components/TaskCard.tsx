@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { Alert, Pressable, StyleSheet, View } from "react-native";
+import { Alert, StyleSheet, View } from "react-native";
 import { today, weekDays } from "../dates";
 import { addTask, deleteTask, Task, toggleTask, updateTask } from "../db";
 import { bold, cardStyle, colors, themed } from "../theme";
-import { Art, tapeStyle, Text, TextInput } from "../ui";
+import { Art, tapeStyle, Text, TextInput, Pressable } from "../ui";
 
 type Props = { heading: string; tasks: Task[]; isWeek?: boolean; onChange: () => void };
 
@@ -83,6 +83,7 @@ export default function TaskCard({ heading, tasks, isWeek, onChange }: Props) {
             <View key={task.id} style={styles.row}>
               <Pressable
                 style={styles.toggle}
+                sound={task.completed_at ? "tap" : "done"}
                 onPress={() => {
                   toggleTask(task);
                   onChange();
