@@ -56,6 +56,7 @@ Your entries are saved on your own device.
 
 ## Credits and resources
 
+- Music: 'Hymn' by Scott Buckley, released under CC-BY 4.0. www.scottbuckley.com.au
 - [Expo](https://docs.expo.dev) and [React Native](https://reactnative.dev), which the app is built with
 - [Expo Router](https://docs.expo.dev/router/introduction/) for the tabs
 - [Expo SQLite](https://docs.expo.dev/versions/latest/sdk/sqlite/) for saving everything
