@@ -1,55 +1,48 @@
 import { openDatabaseSync } from "expo-sqlite";
-
-const light = {
-  background: "#F9F8F3", // planner paper
-  line: "#DCE7F3",       // grid lines
-  card: "#FDFCF9",       // milk white
-  soft: "#E9F0F8",
-  accent: "#5F7FA8",     // dusty blue
-  marked: "#B7CCE6",     // days with something recorded
-  butter: "#FFF3D1",
-  text: "#44516B",
-  muted: "#66738C",
-};
-
-const night: typeof light = {
-  background: "#1C2338",
-  line: "#2A3452",
-  card: "#242D47",
-  soft: "#2E3956",
-  accent: "#9DB8DE",
-  marked: "#46597F",
-  butter: "#4A4330",
-  text: "#F3EEDF",
-  muted: "#AEB8CF",
-};
+import { Palette, PALETTES } from "./palettes";
 
 const db = openDatabaseSync("little-hours.db");
 db.execSync("CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT)");
 
-export let isDark = db.getFirstSync<{ value: string }>("SELECT value FROM settings WHERE key = 'theme'")?.value === "dark";
-export const colors = { ...(isDark ? night : light) };
+const saved = (key: string) => db.getFirstSync<{ value: string }>("SELECT value FROM settings WHERE key = ?", key)?.value;
+
+export let isDark = saved("theme") === "dark";
+const last = saved("palette");
+export let palette: Palette = last && last in PALETTES ? (last as Palette) : "blue";
+const current = () => PALETTES[palette][isDark ? "night" : "light"];
+export const colors = { ...current() };
 
 const listeners = new Set<() => void>();
 export function subscribe(listener: () => void) {
   listeners.add(listener);
   return () => void listeners.delete(listener);
 }
-export const getDark = () => isDark;
+// Names the colours in use, such as "sage-dark"
+export const getTheme = () => `${palette}-${isDark ? "dark" : "light"}`;
 
 export function toggleTheme() {
   isDark = !isDark;
-  Object.assign(colors, isDark ? night : light);
+  repaint();
+}
+
+export function setPalette(next: Palette) {
+  palette = next;
+  repaint();
+}
+
+function repaint() {
+  Object.assign(colors, current());
   Object.assign(cardStyle, { backgroundColor: colors.card, borderColor: colors.marked, boxShadow: shadow() });
   db.runSync("INSERT OR REPLACE INTO settings VALUES ('theme', ?)", isDark ? "dark" : "light");
+  db.runSync("INSERT OR REPLACE INTO settings VALUES ('palette', ?)", palette);
   listeners.forEach((listener) => listener());
 }
 
 // Builds a stylesheet once for each theme, when it is first used
 export function themed<T extends object>(make: () => T): T {
-  const cache: { light?: T; dark?: T } = {};
+  const cache: Record<string, T> = {};
   return new Proxy({} as T, {
-    get: (_, key) => (cache[isDark ? "dark" : "light"] ??= make())[key as keyof T],
+    get: (_, key) => (cache[getTheme()] ??= make())[key as keyof T],
   });
 }
 
