@@ -1,6 +1,6 @@
 import { Platform, Modal, ScrollView, StyleSheet, View } from "react-native";
 import { bold, colors, themed } from "../theme";
-import { Card, Page, Text, Pressable } from "../ui";
+import { Card, Page, Text, Pressable, useLargeText } from "../ui";
 import Cat from "./Cat";
 
 const GUIDE = [
@@ -10,6 +10,7 @@ const GUIDE = [
 ] as const;
 
 export default function Guide({ visible, onClose }: { visible: boolean; onClose: () => void }) {
+  const large = useLargeText();
   return (
     <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
       <Page>
@@ -20,9 +21,9 @@ export default function Guide({ visible, onClose }: { visible: boolean; onClose:
           <Text style={styles.text}>Your cat follows your ratings from the last 7 days.</Text>
           {GUIDE.map(({ key, title, names }) => (
             <Card key={key} title={title}>
-              <View style={styles.row}>
+              <View style={[styles.row, large && styles.wrap]}>
                 {names.map((name, i) => (
-                  <View key={name} style={styles.stage}>
+                  <View key={name} style={[styles.stage, large && styles.half]}>
                     <Cat mood={{ mental: 3, physical: 3, goals: 3, [key]: i + 2 }} width={key === "goals" ? 36 : 70} onlyPlant={key === "goals"} />
                     <Text style={styles.name}>{name}</Text>
                     <Text style={styles.score}>{i === 0 ? "1–2" : i + 2}</Text>
@@ -42,6 +43,8 @@ const styles = themed(() => StyleSheet.create({
   back: { fontSize: 18, color: colors.accent },
   text: { color: colors.text, lineHeight: 22 },
   row: { flexDirection: "row", alignItems: "flex-end" },
+  wrap: { flexWrap: "wrap", rowGap: 16 },
+  half: { minWidth: "45%" },
   stage: { flex: 1, alignItems: "center" },
   name: { fontFamily: bold, fontSize: 12, color: colors.text },
   score: { fontSize: 12, color: colors.muted },
