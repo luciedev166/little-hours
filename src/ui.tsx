@@ -92,8 +92,10 @@ export function DateHeader({ date, right }: { date: string; right?: ReactNode })
 
 // Squared paper on a repeating tile
 function Tiles({ id, size, children }: { id: string; size: number; children: ReactNode }) {
+  const { width, height } = useWindowDimensions();
+  // Drawings keep their first size, so a new key redraws them when the window changes
   return (
-    <Svg width="100%" height="100%">
+    <Svg key={`${width}x${height}`} width="100%" height="100%">
       <Defs>
         <Pattern id={id} width={size} height={size} patternUnits="userSpaceOnUse">{children}</Pattern>
       </Defs>

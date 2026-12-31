@@ -202,6 +202,7 @@ function Layer({
 
 export default function Sunlight() {
   const now = useWeather();
+  const { width, height } = useWindowDimensions();
   if (now === "none") return null; // a still, quiet page
   const color = isDark
     ? now === "snowy"
@@ -216,7 +217,7 @@ export default function Sunlight() {
       style={[StyleSheet.absoluteFill, { overflow: "hidden" }]}
       pointerEvents="none"
     >
-      <Svg width="100%" height="100%" style={StyleSheet.absoluteFill}>
+      <Svg key={`${width}x${height}`} width="100%" height="100%" style={StyleSheet.absoluteFill}>
         <Defs>
           <LinearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
             <Stop offset="0" stopColor={sky} stopOpacity={0.55} />
