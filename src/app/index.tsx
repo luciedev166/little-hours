@@ -12,7 +12,7 @@ import { today } from "../dates";
 import { getExpiredTasks, getTodayTasks, getUpcomingTasks, getWeekTasks } from "../db";
 import { updatePinned } from "../notify";
 import { bold, colors, isDark, toggleTheme, themed } from "../theme";
-import { Art, DateHeader, Page, SNUG, Text, Pressable } from "../ui";
+import { Art, DateHeader, Page, SNUG, Text, Pressable, useBento } from "../ui";
 
 export default function Index() {
   const [todayTasks, setTodayTasks] = useState(getTodayTasks);
@@ -22,6 +22,8 @@ export default function Index() {
   const [upcomingTasks, setUpcomingTasks] = useState(getUpcomingTasks);
   const [mood, setMood] = useState(weekMood);
   useFocusEffect(useCallback(() => setMood(weekMood()), []));
+
+  const bento = useBento();
 
   function refresh() {
     setTodayTasks(getTodayTasks());
@@ -44,9 +46,11 @@ export default function Index() {
   }, []);
 
   return (
-    <Page>
+    <Page wide={bento.wide}>
     <KeyboardAvoidingView style={styles.fill} behavior="padding">
       <ScrollView contentContainerStyle={styles.screen} keyboardShouldPersistTaps="handled">
+        <View style={bento.board}>
+        <View style={bento.column}>
         <View style={styles.name}>
           <Text style={styles.title}>Little Hours</Text>
           <Art name="leaf" width={28} />
@@ -63,11 +67,17 @@ export default function Index() {
           }
         />
         <TaskCard heading="Today’s Tasks" tasks={todayTasks} onChange={refresh} />
+        </View>
+        <View style={bento.column}>
         <TaskCard heading="This Week" tasks={weekTasks} isWeek onChange={refresh} />
         <UpcomingCard tasks={upcomingTasks} onChange={refresh} />
         <ExpiredCard tasks={expiredTasks} onChange={refresh} />
-        <AnnouncementCard />
-        <BackupCard />
+        </View>
+        <View style={bento.last}>
+          <View style={bento.tile}><AnnouncementCard /></View>
+          <View style={bento.tile}><BackupCard /></View>
+        </View>
+        </View>
       </ScrollView>
     </KeyboardAvoidingView>
     </Page>
@@ -76,7 +86,7 @@ export default function Index() {
 
 const styles = themed(() => StyleSheet.create({
   fill: { flex: 1 },
-  screen: { padding: 20, gap: 24 },
+  screen: { flexGrow: 1, padding: 20 },
   name: { flexDirection: "row", alignItems: "center", gap: 6 },
   mode: { marginLeft: "auto", width: 36, height: 36, borderRadius: 18, borderWidth: 1, borderColor: colors.marked, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" },
   modeIcon: { fontSize: 18, color: colors.accent },
