@@ -9,7 +9,7 @@ import { RATINGS } from "../entries";
 import { Mood, weekMood } from "../mood";
 import { isOn, setOn } from "../sound";
 import { bold, colors, themed } from "../theme";
-import { Card, Page, SNUG, Text, Pressable, useLargeText } from "../ui";
+import { Card, Page, SNUG, Text, Pressable, useTightSpace } from "../ui";
 
 const fills = ["#F4C2C2", "#F9D5B5", "#FFEBA8", "#CFE8C4", "#BFD8F5"];
 
@@ -27,7 +27,7 @@ export default function Me() {
   const [audio, setAudio] = useState(() => ({ music: isOn("music"), sounds: isOn("sounds") }));
   const weather = useWeather();
   const { width, fontScale } = useWindowDimensions();
-  const large = useLargeText();
+  const tight = useTightSpace();
   const grow = Math.min(fontScale, SNUG); // columns widen with their text
   useFocusEffect(useCallback(() => setMood(weekMood()), []));
 
@@ -56,18 +56,18 @@ export default function Me() {
             );
           })}
         </Card>
-        <View style={[styles.row, large && styles.wrap]}>
+        <View style={[styles.row, tight && styles.wrap]}>
           {WEATHERS.map((name) => (
-            <Pressable key={name} style={[styles.audio, large && styles.half, weather === name && { backgroundColor: colors.marked }]} onPress={() => setWeather(name)}>
+            <Pressable key={name} style={[styles.audio, tight && styles.half, weather === name && { backgroundColor: colors.marked }]} onPress={() => setWeather(name)}>
               <Text>{name[0].toUpperCase() + name.slice(1)}</Text>
             </Pressable>
           ))}
         </View>
-        <View style={[styles.row, large && styles.wrap]}>
+        <View style={[styles.row, tight && styles.wrap]}>
           {(["music", "sounds"] as const).map((key) => (
             <Pressable
               key={key}
-              style={[styles.audio, large && styles.half]}
+              style={[styles.audio, tight && styles.half]}
               onPress={() => {
                 setOn(key, !audio[key]);
                 setAudio({ ...audio, [key]: !audio[key] });

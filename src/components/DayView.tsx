@@ -5,7 +5,7 @@ import { parseTime } from "../dates";
 import { updatePinned } from "../notify";
 import { completedOn, Day, duration, getDay, getPhotos, saveDay, sleepMinutes } from "../records";
 import { bold, colors, themed } from "../theme";
-import { Card, DateHeader, Text, TextInput, Pressable, useLargeText } from "../ui";
+import { Card, DateHeader, Text, TextInput, Pressable, useTightSpace } from "../ui";
 import JournalPhotos from "./JournalPhotos";
 import Reflection from "./Reflection";
 import { Modal, ScrollView } from "react-native";
@@ -17,7 +17,7 @@ import Writer from "./Writer";
 const isTime = (time: string) => /^([01]?\d|2[0-3]):[0-5]\d$/.test(time);
 
 export default function DayView({ date, onSave }: { date: string; onSave: () => void }) {
-  const large = useLargeText();
+  const tight = useTightSpace();
   const [day, setDay] = useState(() => getDay(date));
   const [done, setDone] = useState(() => completedOn(date));
 
@@ -148,9 +148,9 @@ export default function DayView({ date, onSave }: { date: string; onSave: () => 
       </Card>
 
       <Card title="Health and wellbeing">
-        <View style={[styles.row, large && styles.wrap]}>
-          <View style={[styles.grow, large && styles.full]}>{timeInput(bed, setBed, "Slept, 23:30")}</View>
-          <View style={[styles.grow, large && styles.full]}>{timeInput(wake, setWake, "Woke, 06:45")}</View>
+        <View style={[styles.row, tight && styles.wrap]}>
+          <View style={[styles.grow, tight && styles.full]}>{timeInput(bed, setBed, "Slept, 23:30")}</View>
+          <View style={[styles.grow, tight && styles.full]}>{timeInput(wake, setWake, "Woke, 06:45")}</View>
         </View>
         <Pressable style={styles.chip} onPress={saveSleep}>
           <Text style={styles.link}>Save sleep</Text>

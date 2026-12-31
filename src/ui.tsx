@@ -9,8 +9,11 @@ import { bold, cardStyle, colors, font } from "./theme";
 // For text in small fixed shapes, like circles and tabs: it still grows, but not past its shape
 export const SNUG = 1.3;
 
-// True when the phone is set to larger text, so side by side things can wrap
-export const useLargeText = () => useWindowDimensions().fontScale > 1.1;
+// True with larger text or on a narrow phone, so side by side things can wrap
+export function useTightSpace() {
+  const { fontScale, width } = useWindowDimensions();
+  return fontScale > 1.1 || width < 340;
+}
 
 // Every screen uses these, so the font is set in one place
 export function Text({ style, ...props }: TextProps) {
