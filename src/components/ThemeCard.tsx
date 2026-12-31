@@ -12,12 +12,12 @@ export default function ThemeCard() {
 
   return (
     <Card title="Themes">
-      {themes.map(({ name, label, goal, unit, count, open }) => {
+      {themes.map(({ name, label, goal, hint, done, open }) => {
         const look = PALETTES[name][isDark ? "night" : "light"];
         const chosen = name === palette;
         const note = open
           ? chosen ? "Wearing it now ♡" : "Tap to wear"
-          : unit === "tasks" ? `${count} of ${goal} tasks finished` : `Write ${goal} days in a row (best so far: ${count})`;
+          : `${done} of ${goal} ${hint}`;
         return (
           <Pressable
             key={name}

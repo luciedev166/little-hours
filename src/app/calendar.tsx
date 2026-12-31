@@ -5,13 +5,17 @@ import { Art, Page, tapeStyle, Text, Pressable } from "../ui";
 import DayView from "../components/DayView";
 import { today, toDay } from "../dates";
 import { markedDates } from "../records";
+import { checkUnlocks } from "../unlocks";
 import { cardStyle, colors, themed } from "../theme";
 
 export default function Calendar() {
   const [selected, setSelected] = useState(today);
   const [month, setMonth] = useState(() => new Date(new Date().getFullYear(), new Date().getMonth(), 1));
   const [marked, setMarked] = useState(markedDates);
-  const reload = useCallback(() => setMarked(markedDates()), []);
+  const reload = useCallback(() => {
+    setMarked(markedDates());
+    checkUnlocks();
+  }, []);
   useFocusEffect(reload);
 
   // Coming from an announcement: show today

@@ -24,10 +24,34 @@ const night: Colors = {
   muted: "#AEB8CF",
 };
 
-export type Palette = "blue" | "sage" | "peach" | "lavender" | "starlight";
+export type Palette = "blue" | "honey" | "sage" | "peach" | "lavender" | "starlight";
 
 export const PALETTES: Record<Palette, { light: Colors; night: Colors }> = {
   blue: { light, night },
+  honey: {
+    light: {
+      background: "#FBF8EC",
+      line: "#EFE6C8",
+      card: "#FEFCF5",
+      soft: "#F7F0D9",
+      accent: "#836427",
+      marked: "#E3D19A",
+      butter: "#FFF3D1",
+      text: "#574A2E",
+      muted: "#716341",
+    },
+    night: {
+      background: "#29241A",
+      line: "#3D3626",
+      card: "#352F21",
+      soft: "#453D2B",
+      accent: "#E6C878",
+      marked: "#6F5F36",
+      butter: "#4A4330",
+      text: "#F5EEDC",
+      muted: "#CDC1A2",
+    },
+  },
   sage: {
     light: {
       background: "#F7F8F1",
