@@ -12,6 +12,7 @@ import { today } from "../dates";
 import { getExpiredTasks, getTodayTasks, getUpcomingTasks, getWeekTasks } from "../db";
 import { updatePinned } from "../notify";
 import { bold, colors, isDark, toggleTheme, themed } from "../theme";
+import { checkUnlocks } from "../unlocks";
 import { Art, DateHeader, Page, Text, Pressable } from "../ui";
 
 export default function Index() {
@@ -28,6 +29,7 @@ export default function Index() {
     setWeekTasks(getWeekTasks());
     setExpiredTasks(getExpiredTasks());
     setUpcomingTasks(getUpcomingTasks());
+    checkUnlocks();
   }
 
   // Update the notification whenever tasks change
