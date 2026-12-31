@@ -1,10 +1,16 @@
 import { ReactNode, useState } from "react";
-import { Pressable as RNPressable, PressableProps, StyleProp, StyleSheet, Text as RNText, TextInput as RNTextInput, TextInputProps, TextProps, View, ViewStyle } from "react-native";
+import { Pressable as RNPressable, PressableProps, StyleProp, StyleSheet, Text as RNText, TextInput as RNTextInput, TextInputProps, TextProps, useWindowDimensions, View, ViewStyle } from "react-native";
 import Animated from "react-native-reanimated";
 import Svg, { Defs, Path, Pattern, Rect, SvgXml } from "react-native-svg";
 import Sunlight from "./components/Sunlight";
 import { play, Sound } from "./sound";
 import { bold, cardStyle, colors, font } from "./theme";
+
+// For text in small fixed shapes, like circles and tabs: it still grows, but not past its shape
+export const SNUG = 1.3;
+
+// True when the phone is set to larger text, so side by side things can wrap
+export const useLargeText = () => useWindowDimensions().fontScale > 1.1;
 
 // Every screen uses these, so the font is set in one place
 export function Text({ style, ...props }: TextProps) {
@@ -59,7 +65,7 @@ export function Card({ title, tint, children }: { title: string; tint?: string; 
       <Art name="sparkle" width={22} style={{ position: "absolute", top: -8, right: 10 }} />
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
         <Art name="flower" width={18} />
-        <Text style={{ fontFamily: bold, fontSize: 17, color: colors.text, backgroundColor: colors.line, paddingHorizontal: 8 }}>{title}</Text>
+        <Text style={{ flexShrink: 1, fontFamily: bold, fontSize: 17, color: colors.text, backgroundColor: colors.line, paddingHorizontal: 8 }}>{title}</Text>
       </View>
       {children}
     </View>
@@ -70,8 +76,8 @@ export function Card({ title, tint, children }: { title: string; tint?: string; 
 export function DateHeader({ date, right }: { date: string; right?: ReactNode }) {
   const day = new Date(`${date}T12:00:00`);
   return (
-    <View style={{ flexDirection: "row", alignItems: "center", gap: 12, borderBottomWidth: 2, borderColor: colors.marked }}>
-      <Text style={{ fontFamily: bold, fontSize: 54, color: colors.accent }}>{day.getDate()}</Text>
+    <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 12, borderBottomWidth: 2, borderColor: colors.marked }}>
+      <Text maxFontSizeMultiplier={SNUG} style={{ fontFamily: bold, fontSize: 54, color: colors.accent }}>{day.getDate()}</Text>
       <View>
         <Text style={{ fontFamily: bold, fontSize: 18, color: colors.text }}>{day.toLocaleDateString("en-US", { weekday: "long" })}</Text>
         <Text style={{ color: colors.muted }}>{day.toLocaleDateString("en-US", { month: "long", year: "numeric" })}</Text>
@@ -102,7 +108,8 @@ export function Page({ children }: { children: ReactNode }) {
         </Tiles>
       </View>
       <Sunlight />
-      <View style={{ flex: 1 }}>{children}</View>
+      {/* A comfy reading width on tablets and unfolded phones */}
+      <View style={{ flex: 1, width: "100%", maxWidth: 600, alignSelf: "center" }}>{children}</View>
       <View style={{ height: 20, opacity: 0.6 }}>
         <Tiles id="check" size={20}>
           <Path d="M0 0h10v10H0zM10 10h10v10H10z" fill={colors.marked} />
