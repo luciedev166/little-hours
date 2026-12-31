@@ -11,6 +11,7 @@ import { backupNow, getVersion, subscribeRestore } from "../backup";
 import { updatePinned } from "../notify";
 import { play, startAudio } from "../sound";
 import { bold, colors, getDark, isDark, subscribe } from "../theme";
+import { SNUG, Text } from "../ui";
 
 export default function RootLayout() {
   const dark = useSyncExternalStore(subscribe, getDark);
@@ -65,7 +66,12 @@ function Screens() {
             borderBottomColor: colors.marked,
             elevation: 0,
           },
-          tabBarLabelStyle: { fontSize: 12, fontFamily: bold, marginStart: 0, marginEnd: 0 },
+          // Five tabs share one row, so the names shrink to fit instead of being cut off
+          tabBarLabel: ({ color, children }) => (
+            <Text numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={SNUG} style={{ fontSize: 12, fontFamily: bold, color }}>
+              {children}
+            </Text>
+          ),
           sceneStyle: { backgroundColor: colors.background },
         }}
       >
