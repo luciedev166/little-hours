@@ -12,7 +12,7 @@ import { today } from "../dates";
 import { getExpiredTasks, getTodayTasks, getUpcomingTasks, getWeekTasks } from "../db";
 import { updatePinned } from "../notify";
 import { bold, colors, isDark, toggleTheme, themed } from "../theme";
-import { Art, DateHeader, Page, Text, Pressable } from "../ui";
+import { Art, DateHeader, Page, SNUG, Text, Pressable } from "../ui";
 
 export default function Index() {
   const [todayTasks, setTodayTasks] = useState(getTodayTasks);
@@ -51,7 +51,7 @@ export default function Index() {
           <Text style={styles.title}>Little Hours</Text>
           <Art name="leaf" width={28} />
           <Pressable style={styles.mode} onPress={toggleTheme} hitSlop={10} accessibilityLabel={isDark ? "Switch to light mode" : "Switch to dark mode"}>
-            <Text style={styles.modeIcon}>{isDark ? "☀︎" : "☾"}</Text>
+            <Text maxFontSizeMultiplier={SNUG} style={styles.modeIcon}>{isDark ? "☀︎" : "☾"}</Text>
           </Pressable>
         </View>
         <DateHeader
@@ -81,5 +81,5 @@ const styles = themed(() => StyleSheet.create({
   mode: { marginLeft: "auto", width: 36, height: 36, borderRadius: 18, borderWidth: 1, borderColor: colors.marked, backgroundColor: colors.card, alignItems: "center", justifyContent: "center" },
   modeIcon: { fontSize: 18, color: colors.accent },
   perch: { marginLeft: "auto", alignSelf: "flex-end", marginBottom: -5 },
-  title: { fontFamily: bold, fontSize: 28, color: colors.text },
+  title: { flexShrink: 1, fontFamily: bold, fontSize: 28, color: colors.text },
 }));

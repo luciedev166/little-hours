@@ -3,7 +3,7 @@ import { Alert, StyleSheet, View } from "react-native";
 import { today, weekDays } from "../dates";
 import { addTask, deleteTask, Task, toggleTask, updateTask } from "../db";
 import { bold, cardStyle, colors, themed } from "../theme";
-import { Art, tapeStyle, Text, TextInput, Pressable } from "../ui";
+import { Art, SNUG, tapeStyle, Text, TextInput, Pressable } from "../ui";
 
 type Props = { heading: string; tasks: Task[]; isWeek?: boolean; onChange: () => void };
 
@@ -90,7 +90,7 @@ export default function TaskCard({ heading, tasks, isWeek, onChange }: Props) {
                 }}
               >
                 <View style={[styles.box, task.completed_at && styles.filled]}>
-                  <Text style={styles.white}>{task.completed_at ? "✓" : ""}</Text>
+                  <Text maxFontSizeMultiplier={SNUG} style={styles.white}>{task.completed_at ? "✓" : ""}</Text>
                 </View>
                 <View style={styles.grow}>
                   <Text style={[styles.task, task.completed_at && styles.taskDone]}>
@@ -154,7 +154,7 @@ const styles = themed(() => StyleSheet.create({
   card: { ...cardStyle },
   clear: { alignSelf: "flex-end", marginTop: 14 },
   header: { flexDirection: "row", justifyContent: "space-between" },
-  heading: { fontFamily: bold, fontSize: 20, color: colors.text },
+  heading: { flexShrink: 1, fontFamily: bold, fontSize: 20, color: colors.text },
   muted: { color: colors.muted },
   small: { fontSize: 12, color: colors.muted },
   white: { color: colors.card },

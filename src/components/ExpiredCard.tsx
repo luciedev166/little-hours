@@ -106,7 +106,7 @@ const styles = themed(() => StyleSheet.create({
   card: { ...cardStyle },
   clear: { alignSelf: "flex-end", marginTop: 14 },
   header: { flexDirection: "row", justifyContent: "space-between" },
-  heading: { fontFamily: bold, fontSize: 20, color: colors.text },
+  heading: { flexShrink: 1, fontFamily: bold, fontSize: 20, color: colors.text },
   muted: { color: colors.muted },
   empty: { color: colors.muted, marginTop: 16 },
   item: { marginTop: 16 },

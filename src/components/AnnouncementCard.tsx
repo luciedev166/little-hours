@@ -3,7 +3,7 @@ import { useCallback, useState } from "react";
 import { Alert, StyleSheet, View } from "react-native";
 import { Announcement, checkAnnouncements, dismiss } from "../announcements";
 import { bold, cardStyle, colors, themed } from "../theme";
-import { Art, Pressable, tapeStyle, Text } from "../ui";
+import { Art, Pressable, SNUG, tapeStyle, Text } from "../ui";
 
 export default function AnnouncementCard() {
   const [items, setItems] = useState(checkAnnouncements);
@@ -34,7 +34,7 @@ export default function AnnouncementCard() {
             )
           }
         >
-          <Text style={styles.mark}>?</Text>
+          <Text maxFontSizeMultiplier={SNUG} style={styles.mark}>?</Text>
         </Pressable>
       </View>
       {items.length === 0 && <Text style={styles.muted}>All caught up ♡</Text>}
@@ -77,7 +77,7 @@ const styles = themed(() =>
       justifyContent: "center",
     },
     mark: { color: colors.muted, fontSize: 12 },
-    heading: { fontFamily: bold, fontSize: 20, color: colors.text },
+    heading: { flexShrink: 1, fontFamily: bold, fontSize: 20, color: colors.text },
     row: {
       flexDirection: "row",
       alignItems: "center",
