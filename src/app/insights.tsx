@@ -4,7 +4,7 @@ import { Platform, Modal, ScrollView, StyleSheet, View } from "react-native";
 import { duration, lastDays, sleepMinutes, TARGET_HOURS } from "../records";
 import SleepInfo from "../components/SleepInfo";
 import { colors, themed } from "../theme";
-import { Card, Page, Text, Pressable } from "../ui";
+import { Card, Page, SNUG, Text, Pressable } from "../ui";
 
 type Entry = ReturnType<typeof lastDays>[number];
 
@@ -38,7 +38,7 @@ export default function Insights() {
     <Page>
     <ScrollView contentContainerStyle={styles.screen}>
       <Pressable style={styles.help} onPress={() => setHelp(true)} hitSlop={10} accessibilityLabel="What Insights shows">
-        <Text style={styles.mark}>?</Text>
+        <Text maxFontSizeMultiplier={SNUG} style={styles.mark}>?</Text>
       </Pressable>
       <Modal visible={help} animationType="slide" onRequestClose={() => setHelp(false)}>
         <Page>

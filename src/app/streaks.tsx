@@ -3,7 +3,7 @@ import { useCallback, useState } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { getStreaks } from "../streaks";
 import { bold, colors, themed } from "../theme";
-import { Card, Page, Text } from "../ui";
+import { Card, Page, SNUG, Text } from "../ui";
 
 export default function Streaks() {
   const [streaks, setStreaks] = useState(getStreaks);
@@ -19,7 +19,7 @@ export default function Streaks() {
         {week.map(({ date, done }) => (
           <View key={date} style={styles.day}>
             <View style={[styles.dot, done && styles.done]}>
-              <Text style={styles.check}>{done ? "✓" : ""}</Text>
+              <Text maxFontSizeMultiplier={SNUG} style={styles.check}>{done ? "✓" : ""}</Text>
             </View>
             <Text style={styles.muted}>{new Date(`${date}T12:00:00`).toLocaleDateString("en-US", { weekday: "narrow" })}</Text>
           </View>
@@ -44,7 +44,7 @@ const styles = themed(() => StyleSheet.create({
   screen: { padding: 20, paddingTop: 28, gap: 28 },
   row: { flexDirection: "row", alignItems: "baseline", gap: 8 },
   big: { fontFamily: bold, fontSize: 48, color: colors.accent },
-  text: { color: colors.text, fontSize: 16 },
+  text: { flexShrink: 1, color: colors.text, fontSize: 16 },
   week: { flexDirection: "row", justifyContent: "space-between" },
   day: { alignItems: "center", gap: 4 },
   dot: { width: 34, height: 34, borderRadius: 17, borderWidth: 1.5, borderColor: colors.marked, alignItems: "center", justifyContent: "center" },
