@@ -62,6 +62,7 @@ function shadow() {
 }
 
 export const cardStyle = {
+  flexGrow: 1, // fills its spot in the bento layout
   backgroundColor: colors.card,
   borderRadius: 12,
   borderWidth: 1.5,

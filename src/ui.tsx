@@ -15,6 +15,25 @@ export function useTightSpace() {
   return fontScale > 1.1 || width < 340;
 }
 
+// Three groups of cards that fill a tablet like a bento box:
+// side by side when there is lots of room, two with the third below when there is some, stacked on a phone.
+// The groups stay the same, so turning the tablet doesn't lose what you were typing.
+export function useBento() {
+  const { width, height, fontScale } = useWindowDimensions();
+  const tablet = Math.min(width, height) >= 500;
+  const room = tablet ? width / fontScale : 0;
+  const columns = room >= 1100 ? 3 : room >= 700 ? 2 : 1;
+  const wide = columns > 1;
+  const inside = width - 40; // the page's padding
+  const column: ViewStyle = { gap: 24, flexGrow: 1, width: wide ? Math.floor((inside - 24 * (columns - 1)) / columns) : "100%" };
+  const board: ViewStyle = { gap: 24, flexGrow: wide ? 1 : 0, flexDirection: wide ? "row" : "column", flexWrap: wide ? "wrap" : "nowrap", alignContent: "stretch" };
+  // The last group turns into a row of tiles when it sits below the others
+  const below = columns === 2;
+  const last: ViewStyle = { ...column, width: below ? inside : column.width, flexDirection: below ? "row" : "column" };
+  const tile: ViewStyle = { flexGrow: 1, width: below ? (inside - 24) / 2 : "100%", flexShrink: below ? 1 : 0 };
+  return { wide, board, column, last, tile };
+}
+
 // Every screen uses these, so the font is set in one place
 export function Text({ style, ...props }: TextProps) {
   return <RNText {...props} style={[{ fontFamily: font, color: colors.text }, style]} />;
@@ -104,7 +123,7 @@ function Tiles({ id, size, children }: { id: string; size: number; children: Rea
   );
 }
 
-export function Page({ children }: { children: ReactNode }) {
+export function Page({ children, wide }: { children: ReactNode; wide?: boolean }) {
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <View style={StyleSheet.absoluteFill} pointerEvents="none">
@@ -114,7 +133,7 @@ export function Page({ children }: { children: ReactNode }) {
       </View>
       <Sunlight />
       {/* A comfy reading width on tablets and unfolded phones */}
-      <View style={{ flex: 1, width: "100%", maxWidth: 600, alignSelf: "center" }}>{children}</View>
+      <View style={{ flex: 1, width: "100%", maxWidth: wide ? undefined : 600, alignSelf: "center" }}>{children}</View>
       <View style={{ height: 20, opacity: 0.6 }}>
         <Tiles id="check" size={20}>
           <Path d="M0 0h10v10H0zM10 10h10v10H10z" fill={colors.marked} />
