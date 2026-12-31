@@ -1,13 +1,14 @@
 import { useFocusEffect, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from "react-native";
-import { Art, Page, SNUG, tapeStyle, Text, Pressable } from "../ui";
+import { Art, Page, SNUG, tapeStyle, Text, Pressable, useBento } from "../ui";
 import DayView from "../components/DayView";
 import { today, toDay } from "../dates";
 import { markedDates } from "../records";
 import { cardStyle, colors, themed } from "../theme";
 
 export default function Calendar() {
+  const bento = useBento();
   const [selected, setSelected] = useState(today);
   const [month, setMonth] = useState(() => new Date(new Date().getFullYear(), new Date().getMonth(), 1));
   const [marked, setMarked] = useState(markedDates);
@@ -32,9 +33,11 @@ export default function Calendar() {
   ];
 
   return (
-    <Page>
+    <Page wide={bento.wide}>
     <KeyboardAvoidingView style={styles.fill} behavior="padding">
       <ScrollView contentContainerStyle={styles.screen} keyboardShouldPersistTaps="handled">
+        <View style={bento.board}>
+        <View style={bento.column}>
         <View style={styles.card}>
           <Art name="tape" width={90} style={tapeStyle} />
           <View style={styles.header}>
@@ -75,7 +78,9 @@ export default function Calendar() {
           </View>
         </View>
 
+        </View>
         <DayView key={selected} date={selected} onSave={reload} />
+        </View>
       </ScrollView>
     </KeyboardAvoidingView>
     </Page>
@@ -84,12 +89,12 @@ export default function Calendar() {
 
 const styles = themed(() => StyleSheet.create({
   fill: { flex: 1 },
-  screen: { padding: 20, gap: 24 },
+  screen: { flexGrow: 1, padding: 20 },
   card: { ...cardStyle, padding: 12, paddingTop: 20 },
   header: { flexDirection: "row", justifyContent: "space-between", paddingHorizontal: 8, marginBottom: 12 },
   title: { fontSize: 20, color: colors.text },
   month: { flexShrink: 1, textAlign: "center" },
-  grid: { flexDirection: "row", flexWrap: "wrap" },
+  grid: { flexGrow: 1, flexDirection: "row", flexWrap: "wrap", alignContent: "space-between" },
   cell: { width: "14.28%", alignItems: "center", textAlign: "center", paddingVertical: 3 },
   day: { width: 36, height: 36, borderRadius: 14, alignItems: "center", justifyContent: "center", borderWidth: 2, borderColor: "transparent" },
   marked: { backgroundColor: colors.marked },

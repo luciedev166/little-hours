@@ -5,7 +5,7 @@ import { parseTime } from "../dates";
 import { updatePinned } from "../notify";
 import { completedOn, Day, duration, getDay, getPhotos, saveDay, sleepMinutes } from "../records";
 import { bold, colors, themed } from "../theme";
-import { Card, DateHeader, Text, TextInput, Pressable, useTightSpace } from "../ui";
+import { Card, DateHeader, Text, TextInput, Pressable, useBento, useTightSpace } from "../ui";
 import JournalPhotos from "./JournalPhotos";
 import Reflection from "./Reflection";
 import { Modal, ScrollView } from "react-native";
@@ -18,6 +18,7 @@ const isTime = (time: string) => /^([01]?\d|2[0-3]):[0-5]\d$/.test(time);
 
 export default function DayView({ date, onSave }: { date: string; onSave: () => void }) {
   const tight = useTightSpace();
+  const bento = useBento();
   const [day, setDay] = useState(() => getDay(date));
   const [done, setDone] = useState(() => completedOn(date));
 
@@ -114,8 +115,10 @@ export default function DayView({ date, onSave }: { date: string; onSave: () => 
     ["Nature", day.nature === null ? "Not logged" : day.nature ? "Completed" : "No"],
   ];
 
+  // Two of the calendar's three groups
   return (
-    <View style={styles.stack}>
+    <>
+      <View style={bento.column}>
       <DateHeader
         date={date}
         right={
@@ -134,6 +137,9 @@ export default function DayView({ date, onSave }: { date: string; onSave: () => 
         </Pressable>
       </Card>
 
+      </View>
+      <View style={bento.last}>
+      <View style={bento.tile}>
       <Card title="Nature">
         <View style={styles.row}>
           <Text style={[styles.text, styles.grow]}>Time in nature?</Text>
@@ -147,6 +153,8 @@ export default function DayView({ date, onSave }: { date: string; onSave: () => 
         <JournalPhotos date={date} source="nature" photos={photos} onChange={reloadPhotos} onAdd={natureAdded} />
       </Card>
 
+      </View>
+      <View style={bento.tile}>
       <Card title="Health and wellbeing">
         <View style={[styles.row, tight && styles.wrap]}>
           <View style={[styles.grow, tight && styles.full]}>{timeInput(bed, setBed, "Slept, 23:30")}</View>
@@ -176,6 +184,9 @@ export default function DayView({ date, onSave }: { date: string; onSave: () => 
         </View>
       </Card>
 
+      </View>
+      </View>
+
       {writing && <Writer entry={writing} onClose={closeWriter} />}
 
       <Modal visible={showDone} animationType="slide" onRequestClose={() => setShowDone(false)}>
@@ -192,13 +203,11 @@ export default function DayView({ date, onSave }: { date: string; onSave: () => 
           </ScrollView>
         </Page>
       </Modal>
-
-    </View>
+    </>
   );
 }
 
 const styles = themed(() => StyleSheet.create({
-  stack: { gap: 24 },
   tiles: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   tile: { backgroundColor: colors.soft, borderRadius: 18, padding: 12, minWidth: "30%", flexGrow: 1 },
   label: { fontSize: 12, color: colors.muted },
