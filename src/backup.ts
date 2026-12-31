@@ -50,7 +50,7 @@ export async function pickFolder() {
 }
 
 export function useFolder(folder: string) {
-  settings.write(JSON.stringify({ folder, id: Date.now() }));
+  settings.writeSync(JSON.stringify({ folder, id: Date.now() }));
 }
 
 export async function backupNow() {
@@ -71,11 +71,11 @@ export async function backupNow() {
       const old = there.get(item.name);
       if (old && old.size === item.size) continue;
       old?.delete();
-      folder.createFile(item.name, "application/octet-stream").write(await item.bytes());
+      await folder.createFile(item.name, "application/octet-stream").write(await item.bytes());
     }
 
     // Write the new copy before removing any older one
-    folder
+    await folder
       .createFile(`lh-${today()}-${saved.id}-${Date.now()}.db`, "application/octet-stream")
       .write(db.serializeSync());
 
@@ -88,7 +88,7 @@ export async function backupNow() {
       else days.add(day);
     }
 
-    settings.write(JSON.stringify({ ...saved, last: new Date().toLocaleString() }));
+    settings.writeSync(JSON.stringify({ ...saved, last: new Date().toLocaleString() }));
   } finally {
     running = false;
   }
@@ -98,7 +98,7 @@ export async function restore(folder: string) {
   const backups = backupsIn(folder);
   const source = deserializeDatabaseSync(await backups[backups.length - 1].bytes());
   for (const file of filesIn(folder)) {
-    if (nameOf(file).startsWith("journal-")) new File(Paths.document, nameOf(file)).write(await file.bytes());
+    if (nameOf(file).startsWith("journal-")) await new File(Paths.document, nameOf(file)).write(await file.bytes());
   }
   backupDatabaseSync({ sourceDatabase: source, destDatabase: db });
   source.closeSync();
