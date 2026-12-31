@@ -1,7 +1,7 @@
 import { useFocusEffect, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from "react-native";
-import { Art, Page, tapeStyle, Text, Pressable } from "../ui";
+import { Art, Page, SNUG, tapeStyle, Text, Pressable } from "../ui";
 import DayView from "../components/DayView";
 import { today, toDay } from "../dates";
 import { markedDates } from "../records";
@@ -41,7 +41,7 @@ export default function Calendar() {
             <Pressable hitSlop={12} onPress={() => setMonth(new Date(year, index - 1, 1))}>
               <Text style={styles.title}>‹</Text>
             </Pressable>
-            <Text style={styles.title}>{month.toLocaleDateString("en-US", { month: "long", year: "numeric" })}</Text>
+            <Text style={[styles.title, styles.month]}>{month.toLocaleDateString("en-US", { month: "long", year: "numeric" })}</Text>
             <Pressable hitSlop={12} onPress={() => setMonth(new Date(year, index + 1, 1))}>
               <Text style={styles.title}>›</Text>
             </Pressable>
@@ -49,7 +49,7 @@ export default function Calendar() {
 
           <View style={styles.grid}>
             {["M", "T", "W", "T", "F", "S", "S"].map((name, i) => (
-              <Text key={i} style={[styles.cell, styles.muted]}>{name}</Text>
+              <Text key={i} maxFontSizeMultiplier={SNUG} style={[styles.cell, styles.muted]}>{name}</Text>
             ))}
             {cells.map((date, i) => (
               <Pressable
@@ -66,7 +66,7 @@ export default function Calendar() {
                     date === selected && styles.selected,
                   ]}
                 >
-                  <Text style={[styles.number, (!date || date > today()) && styles.muted, date === selected && styles.white]}>
+                  <Text maxFontSizeMultiplier={SNUG} style={[styles.number, (!date || date > today()) && styles.muted, date === selected && styles.white]}>
                     {date ? Number(date.slice(8)) : ""}
                   </Text>
                 </View>
@@ -88,6 +88,7 @@ const styles = themed(() => StyleSheet.create({
   card: { ...cardStyle, padding: 12, paddingTop: 20 },
   header: { flexDirection: "row", justifyContent: "space-between", paddingHorizontal: 8, marginBottom: 12 },
   title: { fontSize: 20, color: colors.text },
+  month: { flexShrink: 1, textAlign: "center" },
   grid: { flexDirection: "row", flexWrap: "wrap" },
   cell: { width: "14.28%", alignItems: "center", textAlign: "center", paddingVertical: 3 },
   day: { width: 36, height: 36, borderRadius: 14, alignItems: "center", justifyContent: "center", borderWidth: 2, borderColor: "transparent" },
