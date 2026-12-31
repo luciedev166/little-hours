@@ -4,6 +4,7 @@ import { ScrollView, StyleSheet, useWindowDimensions, View } from "react-native"
 import Cat from "../components/Cat";
 import Face from "../components/Face";
 import Guide from "../components/Guide";
+import ThemeCard from "../components/ThemeCard";
 import { setWeather, useWeather, WEATHERS } from "../components/Sunlight";
 import { RATINGS } from "../entries";
 import { Mood, weekMood } from "../mood";
@@ -56,6 +57,7 @@ export default function Me() {
             );
           })}
         </Card>
+        <ThemeCard />
         <View style={[styles.row, tight && styles.wrap]}>
           {WEATHERS.map((name) => (
             <Pressable key={name} style={[styles.audio, tight && styles.half, weather === name && { backgroundColor: colors.marked }]} onPress={() => setWeather(name)}>

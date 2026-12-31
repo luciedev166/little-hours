@@ -10,11 +10,11 @@ import { AppState } from "react-native";
 import { backupNow, getVersion, subscribeRestore } from "../backup";
 import { updatePinned } from "../notify";
 import { play, startAudio } from "../sound";
-import { bold, colors, getDark, isDark, subscribe } from "../theme";
+import { bold, colors, getTheme, isDark, subscribe } from "../theme";
 import { SNUG, Text } from "../ui";
 
 export default function RootLayout() {
-  const dark = useSyncExternalStore(subscribe, getDark);
+  const theme = useSyncExternalStore(subscribe, getTheme);
   const [loaded] = useFonts({ ZenMaruGothic_500Medium, ZenMaruGothic_700Bold });
 
   const restored = useSyncExternalStore(subscribeRestore, getVersion);
@@ -34,7 +34,7 @@ export default function RootLayout() {
   if (!loaded) return null;
 
   // A new key redraws every screen in the new colours
-  return <Screens key={`${dark ? "dark" : "light"}-${restored}`} />;
+  return <Screens key={`${theme}-${restored}`} />;
 }
 
 function Screens() {
