@@ -55,7 +55,9 @@ Then scan the QR code with Expo Go. The pinned note works a bit differently ther
 
 Your entries are saved on your own device.
 
-> **Backup:** choose a folder in the Backup card at the bottom of Home. The app saves a copy there when you leave it, and you can restore it after reinstalling. The copy stays on your phone and isn't encrypted, so move a copy elsewhere in case you lose the phone.
+> **Backup:** choose a folder in the Backup card at the bottom of Home. The app saves a copy there when you leave it, and you can restore it after reinstalling. The copy stays on your phone, so move a copy elsewhere in case you lose the phone.
+>
+> **Lock it with a password** if you like: new copies and their photos are then encrypted, and the 5 newest days are kept, plus any you choose to keep. Without the password nobody can open them, so write it down.
 
 ## Future plans
 
