@@ -1,14 +1,15 @@
 import { useEffect, useState } from "react";
-import { Platform, Alert, KeyboardAvoidingView, Modal, ScrollView, StyleSheet, View } from "react-native";
+import { Platform, Alert, KeyboardAvoidingView, Modal, ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
 import { deleteDraft, deleteEntry, draftKey, getDraft, saveDraft, Entry, RATINGS, saveEntry } from "../entries";
 import { addPhoto, getPhotos, movePhotos, removeEntryPhotos } from "../records";
 import { bold, colors, themed } from "../theme";
-import { Page, Text, TextInput, Pressable } from "../ui";
+import { Page, SNUG, Text, TextInput, Pressable } from "../ui";
 import Face from "./Face";
 import JournalPhotos from "./JournalPhotos";
 
 // The full-screen writing page for both reflections and journal entries
 export default function Writer({ entry, onClose }: { entry: Entry; onClose: () => void }) {
+  const { fontScale } = useWindowDimensions();
   const key = draftKey(entry);
   const [stored] = useState(() => getDraft(key));
   const original = stored?.entry ?? entry;
@@ -82,7 +83,7 @@ export default function Writer({ entry, onClose }: { entry: Entry; onClose: () =
                 <JournalPhotos date={entry.date} source="journal" entryId={photoId} photos={photos} onChange={() => setPhotos(getPhotos(entry.date, photoId))} />
                 {RATINGS.map((key) => (
                   <View key={key} style={styles.rating}>
-                    <Text style={styles.label}>{key[0].toUpperCase() + key.slice(1)}</Text>
+                    <Text maxFontSizeMultiplier={SNUG} style={[styles.label, { width: 70 * Math.min(fontScale, SNUG) }]}>{key[0].toUpperCase() + key.slice(1)}</Text>
                     {[1, 2, 3, 4, 5].map((n) => (
                       <Pressable key={n} style={styles.face} onPress={() => set({ [key]: draft[key] === n ? null : n })}>
                         <Face value={n} size={draft[key] === n ? 40 : 32} faded={draft[key] !== null && draft[key] !== n} />
@@ -112,7 +113,7 @@ const styles = themed(() => StyleSheet.create({
   line: { flex: 1, borderBottomWidth: 1, borderColor: colors.marked, color: colors.text, padding: 4 },
   body: { minHeight: 280, backgroundColor: colors.card, borderRadius: 16, padding: 16, color: colors.text, fontSize: 16, lineHeight: 26, textAlignVertical: "top" },
   rating: { flexDirection: "row", alignItems: "center" },
-  label: { width: 70, color: colors.text },
+  label: { color: colors.text },
   face: { flex: 1, alignItems: "center" },
   muted: { color: colors.muted },
 }));
